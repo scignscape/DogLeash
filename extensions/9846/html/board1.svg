@@ -1,0 +1,3597 @@
+
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" 
+ xmlns:xhtml="http://www.w3.org/1999/xhtml" 
+ xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-210 -4 1211 804">
+
+    <defs>
+
+    <filter x="0" y="0" width="1" height="1" id="text-bkg">
+      <feFlood flood-color="yellow"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+
+
+      <linearGradient id="north-token-gradient" gradientTransform="rotate(299)">
+       <stop offset="0%" stop-color="rgb(27, 29, 143)" />
+       <stop offset="35%" stop-color="white" />
+       <stop offset="100%" stop-color="white" />
+      </linearGradient>
+
+      <linearGradient id="south-token-gradient" gradientTransform="rotate(299)">
+       <stop offset="0%" stop-color="rgb(127, 29, 43)" />
+       <stop offset="35%" stop-color="white" />
+       <stop offset="100%" stop-color="white" />
+      </linearGradient>
+
+     <linearGradient id="south-chess-gradient" gradientTransform="rotate(299)">
+       <stop offset="0%" stop-color="rgb(253, 229, 227)" />
+       <stop offset="35%" stop-color="yellow" />
+       <stop offset="100%" stop-color="orange" />
+      </linearGradient>
+
+      <linearGradient id="north-chess-gradient" gradientTransform="rotate(299)">
+       <stop offset="0%" stop-color="rgb(227, 229, 253)" />
+       <stop offset="35%" stop-color="yellow" />
+       <stop offset="100%" stop-color="orange" />
+      </linearGradient>
+
+
+     <linearGradient id="move-indicator-gradient" gradientTransform="rotate(299)">
+       <stop offset="0%" stop-color="rgb(253, 229, 227)" />
+       <stop offset="35%" stop-color="yellow" />
+       <stop offset="100%" stop-color="orange" />
+      </linearGradient>
+
+
+     <radialGradient id="pull-move-indicator-gradient">
+       <stop offset="10%" stop-color="white" />
+       <stop offset="50%" stop-color="yellow" />
+       <stop offset="100%" stop-color="black" />
+      </radialGradient>
+
+     <radialGradient id="screen-move-indicator-gradient">
+       <stop offset="10%" stop-color="white" />
+       <stop offset="50%" stop-color="orange" />
+       <stop offset="100%" stop-color="black" />
+      </radialGradient>
+
+     <radialGradient id="absorption-move-indicator-gradient">
+       <stop offset="10%" stop-color="white" />
+       <stop offset="50%" stop-color="gold" />
+       <stop offset="100%" stop-color="black" />
+      </radialGradient>
+
+
+      <linearGradient id="capture-move-indicator-gradient" gradientTransform="rotate(299)">
+       <stop offset="0%" stop-color="rgb(227, 229, 253)" />
+       <stop offset="35%" stop-color="yellow" />
+       <stop offset="100%" stop-color="orange" />
+      </linearGradient>
+
+
+
+    <style type="text/css"><![CDATA[
+
+
+ .hidden-text-indicator {visibility:hidden;} 
+ .text-indicator {pointer-events: none; fill:white; font:bold 15px serif; }
+
+ .south-chess-icon_proto {pointer-events: none; } 
+
+ .move-indicator {fill:url(#move-indicator-gradient);   
+      stroke:url(#move-indicator-gradient); stroke-width:3;}
+
+ .pull-move-indicator {fill:url(#pull-move-indicator-gradient);   
+      stroke:url(#move-indicator-gradient); stroke-width:3;}
+
+ .screen-move-indicator {fill:url(#screen-move-indicator-gradient);   
+      stroke:url(#move-indicator-gradient); stroke-width:3;}
+
+ .absorption-move-indicator {fill:url(#absorption-move-indicator-gradient);   
+      stroke:url(#move-indicator-gradient); stroke-width:3;}
+
+
+ .capture-move-indicator {fill:url(#capture-move-indicator-gradient);   
+      stroke:url(#capture-move-indicator-gradient); stroke-width:3;}
+
+ .move-indicator:hover { fill:rgb(125,123,85);fill-opacity:0.5 } 
+ .capture-move-indicator:hover  { fill:rgb(125,85,123);fill-opacity:0.7 } 
+
+
+
+.south-token_in-play_highlighted {fill:url(#south-token-gradient);  
+       stroke:orange; stroke-width:6;}
+
+.north-token_in-play_highlighted {fill:url(#north-token-gradient);  
+       stroke:cyan; stroke-width:6;}
+
+.south-token_in-play_highlighted:hover {fill:rgb(250,130,130);  
+       stroke-width:3;}
+
+.north-token_in-play_highlighted:hover {fill:rgb(130,130,250);  
+       stroke-width:3;}
+
+
+.south-token_base {fill:url(#south-token-gradient);  
+       stroke:url(#south-token-gradient); stroke-width:3;}
+
+.south-token_in-play {}
+
+.south-token_display-select {}
+
+.north-token_base {fill:url(#north-token-gradient);   
+       stroke:url(#north-token-gradient); stroke-width:3;}
+
+.north-token_in-play {}
+
+.north-token_display-select {}
+
+.north-token_base:hover { fill:rgb(130,130,250) } 
+.south-token_base:hover  { fill:rgb(250,130,130) } 
+
+        .dark-square {
+ stroke-width:0; opacity:0.3;
+ fill:#Ac9147;            
+        }
+
+        .dark-square:hover {
+ stroke-width:0;
+ fill:rgb(30%,41%,20%);            
+        }
+
+        .light-square {
+ stroke-width:0; opacity:0.5;
+fill: rgb(230,234,228)
+        }
+
+        .light-square:hover {
+ stroke-width:0;
+ fill:rgb(50%,41%,40%);   
+        }
+
+        .dark-square:hover {
+ stroke-width:0; 
+            fill:#EcE1EC;
+        }
+
+ .slot-border {stroke-width: 1; stroke: rgb(40,11,50); stroke-dasharray: 3,3}
+
+ .gridline {stroke-width: 1; stroke: rgb(80,191,210)}
+ .area-gridline {stroke-width: 3; stroke: rgb(80,191,210)}
+
+ .visible-center-polygon { stroke-width: 1; stroke: rgb(8,191,90);fill:none; }
+
+ .hidden-center-polygon { stroke-width: 0; fill:rgb(200,200,200); opacity:0.2;}
+ .hidden-center-polygon:hover { stroke-width: 5; stroke: rgb(78,91,90);fill:rgb(8,191,90);
+opacity:0.5;}
+
+
+ .visible-intersection-polygon { stroke-width: 1; stroke: rgb(90,101,8);fill:none; }
+
+ .hidden-intersection-polygon { stroke-width: 0; fill:rgb(200,200,200); opacity:0.2;}
+ .hidden-intersection-polygon:hover { stroke-width: 5; stroke: rgb(78,91,9);fill:rgb(90,101,8);
+opacity:0.5;}
+
+
+ .visible-edge-polygon { stroke-width: 0; stroke:none;fill:var(--board-outline-color); }
+
+ .hidden-edge-polygon { stroke-width: 0; fill:rgb(200,200,200); opacity:0.2;}
+ .hidden-edge-polygon:hover { stroke-width: 5; stroke: rgb(218,218,2);fill:rgb(238,188,200);
+opacity:0.8;}
+
+ .visible-side-polygon { stroke-width: 0; stroke:none;fill:var(--board-outline-color); }
+
+ .hidden-side-polygon { stroke-width: 0; fill:rgb(200,200,200); opacity:0.2;}
+ .hidden-side-polygon:hover { stroke-width: 5; stroke: rgb(218,218,2);
+opacity:0.8;}
+
+:root {
+
+ --chess-icons-fill-opacity: 1; 
+ --chess-icons-opacity: 0.9;
+
+ --south-chess-fill-opacity: 0.8;
+ --north-chess-fill-opacity: 0.8;
+
+ 
+ --south-chess-fill:url(#south-chess-gradient);
+ --north-chess-fill:url(#north-chess-gradient);
+
+
+ --board-outline-color: rgb(60%,5%,100%);
+ --side-shelf-right-quiet-bkg: rgb(230, 230, 245);
+ --side-shelf-left-quiet-bkg: rgb(250, 240, 240);
+
+ --side-shelf-right-emph-bkg: rgb(130, 130, 245);
+ --side-shelf-left-emph-bkg: rgb(210, 140, 140);
+
+}
+
+ .side-shelf-left-emph { stroke-width: 0; fill:var(--side-shelf-left-emph-bkg);  }
+ .side-shelf-right-emph { stroke-width: 0; fill:var(--side-shelf-right-emph-bkg);  }
+
+ .side-shelf-left-quiet { stroke-width: 0; fill:var(--side-shelf-left-quiet-bkg);  }
+ .side-shelf-right-quiet { stroke-width: 0; fill:var(--side-shelf-right-quiet-bkg);  }
+
+ .south-text-small { fill:var(--side-shelf-left-emph-bkg); font: bold 17px serif; }
+ .north-text-small { fill:var(--side-shelf-right-emph-bkg); font: bold 17px serif;  }
+ 
+
+ .south-interactive-text { fill:grey; font: bold 17px serif; }
+ .south-interactive-text:hover { filter:url(#text-bkg);  fill:red; }
+
+ .north-interactive-text { fill:grey; font: bold 17px serif; }
+ .north-interactive-text:hover { filter:url(#text-bkg);  fill:red; }
+
+    ]]></style>
+</defs>
+
+<g id="main-board">
+
+<g id="board-outline" fill="none" stroke="rgb(60%,5%,120%)" stroke-width="2">
+<rect width="800" height="800"/>
+</g>
+
+<!-- rgb(200,10,107) -->
+<foreignObject id='messages-left' class="node" x="-204" y="112" width="160" height="110">
+  <xhtml:div id='messages-left-div' style="border:1px green solid;background:rgb(207,250,200);">
+</xhtml:div>                
+</foreignObject>
+
+<foreignObject id='messages-right' class="node" x="804" y="612" width="160" height="110">
+  <xhtml:div id='messages-right-div' style="border:1px green solid;background:rgb(207,250,200);">
+</xhtml:div>                
+</foreignObject>
+
+
+
+<rect class="side-shelf-left-emph" width="200" height="600" x="-204" y="200"/>
+<rect class="side-shelf-right-emph" width="200" height="600" x="804" y="0"/>
+
+<g transform="translate(-25, 70)">
+<text x="-37" y="7" class="north-text-small">30</text>
+<a class='north-token_base north-token_display-select' id='token-n0'>
+ <circle cx='0' cy='0' r='12' />
+</a>
+
+<g id="north-adding-text-group">
+<text id="north-token-entry-count" x="-124" y="-2" class="north-text-small">Adding ...</text>
+<a class='north-interactive-text'>
+<text x="-124" y="22">(cancel)</text>
+</a>
+</g>
+
+
+</g>
+
+
+<g id="south-move-text-group" transform="translate(850, 730)">
+<text id="south-token-entry-count" x="-37" y="7" class="south-text-small">30</text>
+<a class='south-token_base south-token_display-select' id='token-s0'>
+ <circle cx='0' cy='0' r='12' />
+</a>
+
+<g id="south-adding-text-group">
+<text x="27" y="-2" class="south-text-small">Adding ...</text>
+<a class='south-interactive-text'>
+<text x="27" y="22">(cancel)</text>
+</a>
+</g>
+
+</g>
+
+
+
+
+
+
+<!-- gridlines -->
+
+
+<g class='gridline'>
+ <line x1="0" y1="100" x2="800" y2="100"/>
+</g>
+<g class='gridline'>
+ <line x1="0" y1="200" x2="800" y2="200"/>
+</g>
+<g class='area-gridline'>
+ <line x1="0" y1="299" x2="800" y2="299"/>
+</g>
+<g class='gridline'>
+ <line x1="0" y1="400" x2="800" y2="400"/>
+</g>
+<g class='area-gridline'>
+ <line x1="0" y1="499" x2="800" y2="499"/>
+</g>
+<g class='gridline'>
+ <line x1="0" y1="600" x2="800" y2="600"/>
+</g>
+<g class='gridline'>
+ <line x1="0" y1="700" x2="800" y2="700"/>
+</g>
+<g class='gridline'>
+ <line x1="100" y1="0" x2="100" y2="800"/>
+</g>
+<g class='gridline'>
+ <line x1="200" y1="0" x2="200" y2="800"/>
+</g>
+<g class='area-gridline'>
+ <line x1="299" y1="0" x2="299" y2="800"/>
+</g>
+<g class='gridline'>
+ <line x1="400" y1="0" x2="400" y2="800"/>
+</g>
+<g class='area-gridline'>
+ <line x1="499" y1="0" x2="499" y2="800"/>
+</g>
+<g class='gridline'>
+ <line x1="600" y1="0" x2="600" y2="800"/>
+</g>
+<g class='gridline'>
+ <line x1="700" y1="0" x2="700" y2="800"/>
+</g>
+
+<!-- squares -->
+
+
+ <a class="light-square" id="a8nw">
+  <rect x="1" y="1" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="a8ne">
+  <rect x="50" y="1" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="b8nw">
+  <rect x="101" y="1" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="b8ne">
+  <rect x="150" y="1" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="c8nw">
+  <rect x="201" y="1" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="c8ne">
+  <rect x="250" y="1" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="d8nw">
+  <rect x="301" y="1" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="d8ne">
+  <rect x="350" y="1" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="e8nw">
+  <rect x="401" y="1" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="e8ne">
+  <rect x="450" y="1" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="f8nw">
+  <rect x="501" y="1" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="f8ne">
+  <rect x="550" y="1" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="g8nw">
+  <rect x="601" y="1" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="g8ne">
+  <rect x="650" y="1" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="h8nw">
+  <rect x="701" y="1" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="h8ne">
+  <rect x="750" y="1" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="a8sw">
+  <rect x="1" y="50" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="a8se">
+  <rect x="50" y="50" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="b8sw">
+  <rect x="101" y="50" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="b8se">
+  <rect x="150" y="50" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="c8sw">
+  <rect x="201" y="50" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="c8se">
+  <rect x="250" y="50" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="d8sw">
+  <rect x="301" y="50" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="d8se">
+  <rect x="350" y="50" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="e8sw">
+  <rect x="401" y="50" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="e8se">
+  <rect x="450" y="50" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="f8sw">
+  <rect x="501" y="50" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="f8se">
+  <rect x="550" y="50" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="g8sw">
+  <rect x="601" y="50" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="g8se">
+  <rect x="650" y="50" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="h8sw">
+  <rect x="701" y="50" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="h8se">
+  <rect x="750" y="50" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="a7nw">
+  <rect x="1" y="101" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="a7ne">
+  <rect x="50" y="101" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="b7nw">
+  <rect x="101" y="101" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="b7ne">
+  <rect x="150" y="101" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="c7nw">
+  <rect x="201" y="101" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="c7ne">
+  <rect x="250" y="101" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="d7nw">
+  <rect x="301" y="101" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="d7ne">
+  <rect x="350" y="101" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="e7nw">
+  <rect x="401" y="101" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="e7ne">
+  <rect x="450" y="101" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="f7nw">
+  <rect x="501" y="101" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="f7ne">
+  <rect x="550" y="101" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="g7nw">
+  <rect x="601" y="101" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="g7ne">
+  <rect x="650" y="101" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="h7nw">
+  <rect x="701" y="101" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="h7ne">
+  <rect x="750" y="101" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="a7sw">
+  <rect x="1" y="150" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="a7se">
+  <rect x="50" y="150" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="b7sw">
+  <rect x="101" y="150" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="b7se">
+  <rect x="150" y="150" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="c7sw">
+  <rect x="201" y="150" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="c7se">
+  <rect x="250" y="150" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="d7sw">
+  <rect x="301" y="150" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="d7se">
+  <rect x="350" y="150" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="e7sw">
+  <rect x="401" y="150" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="e7se">
+  <rect x="450" y="150" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="f7sw">
+  <rect x="501" y="150" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="f7se">
+  <rect x="550" y="150" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="g7sw">
+  <rect x="601" y="150" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="g7se">
+  <rect x="650" y="150" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="h7sw">
+  <rect x="701" y="150" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="h7se">
+  <rect x="750" y="150" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="a6nw">
+  <rect x="1" y="201" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="a6ne">
+  <rect x="50" y="201" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="b6nw">
+  <rect x="101" y="201" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="b6ne">
+  <rect x="150" y="201" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="c6nw">
+  <rect x="201" y="201" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="c6ne">
+  <rect x="250" y="201" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="d6nw">
+  <rect x="301" y="201" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="d6ne">
+  <rect x="350" y="201" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="e6nw">
+  <rect x="401" y="201" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="e6ne">
+  <rect x="450" y="201" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="f6nw">
+  <rect x="501" y="201" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="f6ne">
+  <rect x="550" y="201" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="g6nw">
+  <rect x="601" y="201" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="g6ne">
+  <rect x="650" y="201" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="h6nw">
+  <rect x="701" y="201" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="h6ne">
+  <rect x="750" y="201" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="a6sw">
+  <rect x="1" y="250" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="a6se">
+  <rect x="50" y="250" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="b6sw">
+  <rect x="101" y="250" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="b6se">
+  <rect x="150" y="250" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="c6sw">
+  <rect x="201" y="250" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="c6se">
+  <rect x="250" y="250" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="d6sw">
+  <rect x="301" y="250" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="d6se">
+  <rect x="350" y="250" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="e6sw">
+  <rect x="401" y="250" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="e6se">
+  <rect x="450" y="250" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="f6sw">
+  <rect x="501" y="250" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="f6se">
+  <rect x="550" y="250" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="g6sw">
+  <rect x="601" y="250" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="g6se">
+  <rect x="650" y="250" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="h6sw">
+  <rect x="701" y="250" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="h6se">
+  <rect x="750" y="250" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="a5nw">
+  <rect x="1" y="301" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="a5ne">
+  <rect x="50" y="301" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="b5nw">
+  <rect x="101" y="301" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="b5ne">
+  <rect x="150" y="301" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="c5nw">
+  <rect x="201" y="301" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="c5ne">
+  <rect x="250" y="301" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="d5nw">
+  <rect x="301" y="301" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="d5ne">
+  <rect x="350" y="301" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="e5nw">
+  <rect x="401" y="301" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="e5ne">
+  <rect x="450" y="301" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="f5nw">
+  <rect x="501" y="301" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="f5ne">
+  <rect x="550" y="301" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="g5nw">
+  <rect x="601" y="301" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="g5ne">
+  <rect x="650" y="301" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="h5nw">
+  <rect x="701" y="301" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="h5ne">
+  <rect x="750" y="301" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="a5sw">
+  <rect x="1" y="350" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="a5se">
+  <rect x="50" y="350" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="b5sw">
+  <rect x="101" y="350" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="b5se">
+  <rect x="150" y="350" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="c5sw">
+  <rect x="201" y="350" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="c5se">
+  <rect x="250" y="350" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="d5sw">
+  <rect x="301" y="350" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="d5se">
+  <rect x="350" y="350" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="e5sw">
+  <rect x="401" y="350" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="e5se">
+  <rect x="450" y="350" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="f5sw">
+  <rect x="501" y="350" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="f5se">
+  <rect x="550" y="350" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="g5sw">
+  <rect x="601" y="350" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="g5se">
+  <rect x="650" y="350" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="h5sw">
+  <rect x="701" y="350" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="h5se">
+  <rect x="750" y="350" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="a4nw">
+  <rect x="1" y="401" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="a4ne">
+  <rect x="50" y="401" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="b4nw">
+  <rect x="101" y="401" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="b4ne">
+  <rect x="150" y="401" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="c4nw">
+  <rect x="201" y="401" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="c4ne">
+  <rect x="250" y="401" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="d4nw">
+  <rect x="301" y="401" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="d4ne">
+  <rect x="350" y="401" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="e4nw">
+  <rect x="401" y="401" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="e4ne">
+  <rect x="450" y="401" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="f4nw">
+  <rect x="501" y="401" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="f4ne">
+  <rect x="550" y="401" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="g4nw">
+  <rect x="601" y="401" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="g4ne">
+  <rect x="650" y="401" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="h4nw">
+  <rect x="701" y="401" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="h4ne">
+  <rect x="750" y="401" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="a4sw">
+  <rect x="1" y="450" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="a4se">
+  <rect x="50" y="450" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="b4sw">
+  <rect x="101" y="450" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="b4se">
+  <rect x="150" y="450" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="c4sw">
+  <rect x="201" y="450" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="c4se">
+  <rect x="250" y="450" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="d4sw">
+  <rect x="301" y="450" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="d4se">
+  <rect x="350" y="450" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="e4sw">
+  <rect x="401" y="450" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="e4se">
+  <rect x="450" y="450" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="f4sw">
+  <rect x="501" y="450" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="f4se">
+  <rect x="550" y="450" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="g4sw">
+  <rect x="601" y="450" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="g4se">
+  <rect x="650" y="450" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="h4sw">
+  <rect x="701" y="450" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="h4se">
+  <rect x="750" y="450" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="a3nw">
+  <rect x="1" y="501" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="a3ne">
+  <rect x="50" y="501" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="b3nw">
+  <rect x="101" y="501" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="b3ne">
+  <rect x="150" y="501" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="c3nw">
+  <rect x="201" y="501" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="c3ne">
+  <rect x="250" y="501" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="d3nw">
+  <rect x="301" y="501" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="d3ne">
+  <rect x="350" y="501" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="e3nw">
+  <rect x="401" y="501" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="e3ne">
+  <rect x="450" y="501" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="f3nw">
+  <rect x="501" y="501" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="f3ne">
+  <rect x="550" y="501" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="g3nw">
+  <rect x="601" y="501" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="g3ne">
+  <rect x="650" y="501" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="h3nw">
+  <rect x="701" y="501" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="h3ne">
+  <rect x="750" y="501" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="a3sw">
+  <rect x="1" y="550" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="a3se">
+  <rect x="50" y="550" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="b3sw">
+  <rect x="101" y="550" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="b3se">
+  <rect x="150" y="550" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="c3sw">
+  <rect x="201" y="550" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="c3se">
+  <rect x="250" y="550" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="d3sw">
+  <rect x="301" y="550" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="d3se">
+  <rect x="350" y="550" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="e3sw">
+  <rect x="401" y="550" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="e3se">
+  <rect x="450" y="550" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="f3sw">
+  <rect x="501" y="550" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="f3se">
+  <rect x="550" y="550" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="g3sw">
+  <rect x="601" y="550" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="g3se">
+  <rect x="650" y="550" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="h3sw">
+  <rect x="701" y="550" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="h3se">
+  <rect x="750" y="550" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="a2nw">
+  <rect x="1" y="601" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="a2ne">
+  <rect x="50" y="601" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="b2nw">
+  <rect x="101" y="601" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="b2ne">
+  <rect x="150" y="601" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="c2nw">
+  <rect x="201" y="601" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="c2ne">
+  <rect x="250" y="601" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="d2nw">
+  <rect x="301" y="601" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="d2ne">
+  <rect x="350" y="601" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="e2nw">
+  <rect x="401" y="601" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="e2ne">
+  <rect x="450" y="601" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="f2nw">
+  <rect x="501" y="601" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="f2ne">
+  <rect x="550" y="601" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="g2nw">
+  <rect x="601" y="601" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="g2ne">
+  <rect x="650" y="601" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="h2nw">
+  <rect x="701" y="601" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="h2ne">
+  <rect x="750" y="601" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="a2sw">
+  <rect x="1" y="650" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="a2se">
+  <rect x="50" y="650" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="b2sw">
+  <rect x="101" y="650" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="b2se">
+  <rect x="150" y="650" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="c2sw">
+  <rect x="201" y="650" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="c2se">
+  <rect x="250" y="650" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="d2sw">
+  <rect x="301" y="650" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="d2se">
+  <rect x="350" y="650" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="e2sw">
+  <rect x="401" y="650" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="e2se">
+  <rect x="450" y="650" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="f2sw">
+  <rect x="501" y="650" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="f2se">
+  <rect x="550" y="650" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="g2sw">
+  <rect x="601" y="650" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="g2se">
+  <rect x="650" y="650" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="h2sw">
+  <rect x="701" y="650" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="h2se">
+  <rect x="750" y="650" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="a1nw">
+  <rect x="1" y="701" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="a1ne">
+  <rect x="50" y="701" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="b1nw">
+  <rect x="101" y="701" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="b1ne">
+  <rect x="150" y="701" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="c1nw">
+  <rect x="201" y="701" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="c1ne">
+  <rect x="250" y="701" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="d1nw">
+  <rect x="301" y="701" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="d1ne">
+  <rect x="350" y="701" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="e1nw">
+  <rect x="401" y="701" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="e1ne">
+  <rect x="450" y="701" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="f1nw">
+  <rect x="501" y="701" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="f1ne">
+  <rect x="550" y="701" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="g1nw">
+  <rect x="601" y="701" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="g1ne">
+  <rect x="650" y="701" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="h1nw">
+  <rect x="701" y="701" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="h1ne">
+  <rect x="750" y="701" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="a1sw">
+  <rect x="1" y="750" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="a1se">
+  <rect x="50" y="750" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="b1sw">
+  <rect x="101" y="750" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="b1se">
+  <rect x="150" y="750" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="c1sw">
+  <rect x="201" y="750" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="c1se">
+  <rect x="250" y="750" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="d1sw">
+  <rect x="301" y="750" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="d1se">
+  <rect x="350" y="750" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="e1sw">
+  <rect x="401" y="750" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="e1se">
+  <rect x="450" y="750" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="f1sw">
+  <rect x="501" y="750" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="f1se">
+  <rect x="550" y="750" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="g1sw">
+  <rect x="601" y="750" width="49" height="49"/>
+ </a>
+ 
+ <a class="dark-square" id="g1se">
+  <rect x="650" y="750" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="h1sw">
+  <rect x="701" y="750" width="49" height="49"/>
+ </a>
+ 
+ <a class="light-square" id="h1se">
+  <rect x="750" y="750" width="49" height="49"/>
+ </a>
+ 
+
+<!-- slot borders -->
+
+
+<g class='slot-border'>
+ <line x1="9" y1="50" x2="36" y2="50"/>
+</g>
+<g class='slot-border'>
+ <line x1="64" y1="50" x2="91" y2="50"/>
+</g>
+<g class='slot-border'>
+ <line x1="50" y1="9" x2="50" y2="36"/>
+</g>
+<g class='slot-border'>
+ <line x1="50" y1="64" x2="50" y2="91"/>
+</g>
+<g class='slot-border'>
+ <line x1="109" y1="50" x2="136" y2="50"/>
+</g>
+<g class='slot-border'>
+ <line x1="164" y1="50" x2="191" y2="50"/>
+</g>
+<g class='slot-border'>
+ <line x1="150" y1="9" x2="150" y2="36"/>
+</g>
+<g class='slot-border'>
+ <line x1="150" y1="64" x2="150" y2="91"/>
+</g>
+<g class='slot-border'>
+ <line x1="209" y1="50" x2="236" y2="50"/>
+</g>
+<g class='slot-border'>
+ <line x1="264" y1="50" x2="291" y2="50"/>
+</g>
+<g class='slot-border'>
+ <line x1="250" y1="9" x2="250" y2="36"/>
+</g>
+<g class='slot-border'>
+ <line x1="250" y1="64" x2="250" y2="91"/>
+</g>
+<g class='slot-border'>
+ <line x1="309" y1="50" x2="336" y2="50"/>
+</g>
+<g class='slot-border'>
+ <line x1="364" y1="50" x2="391" y2="50"/>
+</g>
+<g class='slot-border'>
+ <line x1="350" y1="9" x2="350" y2="36"/>
+</g>
+<g class='slot-border'>
+ <line x1="350" y1="64" x2="350" y2="91"/>
+</g>
+<g class='slot-border'>
+ <line x1="409" y1="50" x2="436" y2="50"/>
+</g>
+<g class='slot-border'>
+ <line x1="464" y1="50" x2="491" y2="50"/>
+</g>
+<g class='slot-border'>
+ <line x1="450" y1="9" x2="450" y2="36"/>
+</g>
+<g class='slot-border'>
+ <line x1="450" y1="64" x2="450" y2="91"/>
+</g>
+<g class='slot-border'>
+ <line x1="509" y1="50" x2="536" y2="50"/>
+</g>
+<g class='slot-border'>
+ <line x1="564" y1="50" x2="591" y2="50"/>
+</g>
+<g class='slot-border'>
+ <line x1="550" y1="9" x2="550" y2="36"/>
+</g>
+<g class='slot-border'>
+ <line x1="550" y1="64" x2="550" y2="91"/>
+</g>
+<g class='slot-border'>
+ <line x1="609" y1="50" x2="636" y2="50"/>
+</g>
+<g class='slot-border'>
+ <line x1="664" y1="50" x2="691" y2="50"/>
+</g>
+<g class='slot-border'>
+ <line x1="650" y1="9" x2="650" y2="36"/>
+</g>
+<g class='slot-border'>
+ <line x1="650" y1="64" x2="650" y2="91"/>
+</g>
+<g class='slot-border'>
+ <line x1="709" y1="50" x2="736" y2="50"/>
+</g>
+<g class='slot-border'>
+ <line x1="764" y1="50" x2="791" y2="50"/>
+</g>
+<g class='slot-border'>
+ <line x1="750" y1="9" x2="750" y2="36"/>
+</g>
+<g class='slot-border'>
+ <line x1="750" y1="64" x2="750" y2="91"/>
+</g>
+<g class='slot-border'>
+ <line x1="9" y1="150" x2="36" y2="150"/>
+</g>
+<g class='slot-border'>
+ <line x1="64" y1="150" x2="91" y2="150"/>
+</g>
+<g class='slot-border'>
+ <line x1="50" y1="109" x2="50" y2="136"/>
+</g>
+<g class='slot-border'>
+ <line x1="50" y1="164" x2="50" y2="191"/>
+</g>
+<g class='slot-border'>
+ <line x1="109" y1="150" x2="136" y2="150"/>
+</g>
+<g class='slot-border'>
+ <line x1="164" y1="150" x2="191" y2="150"/>
+</g>
+<g class='slot-border'>
+ <line x1="150" y1="109" x2="150" y2="136"/>
+</g>
+<g class='slot-border'>
+ <line x1="150" y1="164" x2="150" y2="191"/>
+</g>
+<g class='slot-border'>
+ <line x1="209" y1="150" x2="236" y2="150"/>
+</g>
+<g class='slot-border'>
+ <line x1="264" y1="150" x2="291" y2="150"/>
+</g>
+<g class='slot-border'>
+ <line x1="250" y1="109" x2="250" y2="136"/>
+</g>
+<g class='slot-border'>
+ <line x1="250" y1="164" x2="250" y2="191"/>
+</g>
+<g class='slot-border'>
+ <line x1="309" y1="150" x2="336" y2="150"/>
+</g>
+<g class='slot-border'>
+ <line x1="364" y1="150" x2="391" y2="150"/>
+</g>
+<g class='slot-border'>
+ <line x1="350" y1="109" x2="350" y2="136"/>
+</g>
+<g class='slot-border'>
+ <line x1="350" y1="164" x2="350" y2="191"/>
+</g>
+<g class='slot-border'>
+ <line x1="409" y1="150" x2="436" y2="150"/>
+</g>
+<g class='slot-border'>
+ <line x1="464" y1="150" x2="491" y2="150"/>
+</g>
+<g class='slot-border'>
+ <line x1="450" y1="109" x2="450" y2="136"/>
+</g>
+<g class='slot-border'>
+ <line x1="450" y1="164" x2="450" y2="191"/>
+</g>
+<g class='slot-border'>
+ <line x1="509" y1="150" x2="536" y2="150"/>
+</g>
+<g class='slot-border'>
+ <line x1="564" y1="150" x2="591" y2="150"/>
+</g>
+<g class='slot-border'>
+ <line x1="550" y1="109" x2="550" y2="136"/>
+</g>
+<g class='slot-border'>
+ <line x1="550" y1="164" x2="550" y2="191"/>
+</g>
+<g class='slot-border'>
+ <line x1="609" y1="150" x2="636" y2="150"/>
+</g>
+<g class='slot-border'>
+ <line x1="664" y1="150" x2="691" y2="150"/>
+</g>
+<g class='slot-border'>
+ <line x1="650" y1="109" x2="650" y2="136"/>
+</g>
+<g class='slot-border'>
+ <line x1="650" y1="164" x2="650" y2="191"/>
+</g>
+<g class='slot-border'>
+ <line x1="709" y1="150" x2="736" y2="150"/>
+</g>
+<g class='slot-border'>
+ <line x1="764" y1="150" x2="791" y2="150"/>
+</g>
+<g class='slot-border'>
+ <line x1="750" y1="109" x2="750" y2="136"/>
+</g>
+<g class='slot-border'>
+ <line x1="750" y1="164" x2="750" y2="191"/>
+</g>
+<g class='slot-border'>
+ <line x1="9" y1="250" x2="36" y2="250"/>
+</g>
+<g class='slot-border'>
+ <line x1="64" y1="250" x2="91" y2="250"/>
+</g>
+<g class='slot-border'>
+ <line x1="50" y1="209" x2="50" y2="236"/>
+</g>
+<g class='slot-border'>
+ <line x1="50" y1="264" x2="50" y2="291"/>
+</g>
+<g class='slot-border'>
+ <line x1="109" y1="250" x2="136" y2="250"/>
+</g>
+<g class='slot-border'>
+ <line x1="164" y1="250" x2="191" y2="250"/>
+</g>
+<g class='slot-border'>
+ <line x1="150" y1="209" x2="150" y2="236"/>
+</g>
+<g class='slot-border'>
+ <line x1="150" y1="264" x2="150" y2="291"/>
+</g>
+<g class='slot-border'>
+ <line x1="209" y1="250" x2="236" y2="250"/>
+</g>
+<g class='slot-border'>
+ <line x1="264" y1="250" x2="291" y2="250"/>
+</g>
+<g class='slot-border'>
+ <line x1="250" y1="209" x2="250" y2="236"/>
+</g>
+<g class='slot-border'>
+ <line x1="250" y1="264" x2="250" y2="291"/>
+</g>
+<g class='slot-border'>
+ <line x1="309" y1="250" x2="336" y2="250"/>
+</g>
+<g class='slot-border'>
+ <line x1="364" y1="250" x2="391" y2="250"/>
+</g>
+<g class='slot-border'>
+ <line x1="350" y1="209" x2="350" y2="236"/>
+</g>
+<g class='slot-border'>
+ <line x1="350" y1="264" x2="350" y2="291"/>
+</g>
+<g class='slot-border'>
+ <line x1="409" y1="250" x2="436" y2="250"/>
+</g>
+<g class='slot-border'>
+ <line x1="464" y1="250" x2="491" y2="250"/>
+</g>
+<g class='slot-border'>
+ <line x1="450" y1="209" x2="450" y2="236"/>
+</g>
+<g class='slot-border'>
+ <line x1="450" y1="264" x2="450" y2="291"/>
+</g>
+<g class='slot-border'>
+ <line x1="509" y1="250" x2="536" y2="250"/>
+</g>
+<g class='slot-border'>
+ <line x1="564" y1="250" x2="591" y2="250"/>
+</g>
+<g class='slot-border'>
+ <line x1="550" y1="209" x2="550" y2="236"/>
+</g>
+<g class='slot-border'>
+ <line x1="550" y1="264" x2="550" y2="291"/>
+</g>
+<g class='slot-border'>
+ <line x1="609" y1="250" x2="636" y2="250"/>
+</g>
+<g class='slot-border'>
+ <line x1="664" y1="250" x2="691" y2="250"/>
+</g>
+<g class='slot-border'>
+ <line x1="650" y1="209" x2="650" y2="236"/>
+</g>
+<g class='slot-border'>
+ <line x1="650" y1="264" x2="650" y2="291"/>
+</g>
+<g class='slot-border'>
+ <line x1="709" y1="250" x2="736" y2="250"/>
+</g>
+<g class='slot-border'>
+ <line x1="764" y1="250" x2="791" y2="250"/>
+</g>
+<g class='slot-border'>
+ <line x1="750" y1="209" x2="750" y2="236"/>
+</g>
+<g class='slot-border'>
+ <line x1="750" y1="264" x2="750" y2="291"/>
+</g>
+<g class='slot-border'>
+ <line x1="9" y1="350" x2="36" y2="350"/>
+</g>
+<g class='slot-border'>
+ <line x1="64" y1="350" x2="91" y2="350"/>
+</g>
+<g class='slot-border'>
+ <line x1="50" y1="309" x2="50" y2="336"/>
+</g>
+<g class='slot-border'>
+ <line x1="50" y1="364" x2="50" y2="391"/>
+</g>
+<g class='slot-border'>
+ <line x1="109" y1="350" x2="136" y2="350"/>
+</g>
+<g class='slot-border'>
+ <line x1="164" y1="350" x2="191" y2="350"/>
+</g>
+<g class='slot-border'>
+ <line x1="150" y1="309" x2="150" y2="336"/>
+</g>
+<g class='slot-border'>
+ <line x1="150" y1="364" x2="150" y2="391"/>
+</g>
+<g class='slot-border'>
+ <line x1="209" y1="350" x2="236" y2="350"/>
+</g>
+<g class='slot-border'>
+ <line x1="264" y1="350" x2="291" y2="350"/>
+</g>
+<g class='slot-border'>
+ <line x1="250" y1="309" x2="250" y2="336"/>
+</g>
+<g class='slot-border'>
+ <line x1="250" y1="364" x2="250" y2="391"/>
+</g>
+<g class='slot-border'>
+ <line x1="309" y1="350" x2="336" y2="350"/>
+</g>
+<g class='slot-border'>
+ <line x1="364" y1="350" x2="391" y2="350"/>
+</g>
+<g class='slot-border'>
+ <line x1="350" y1="309" x2="350" y2="336"/>
+</g>
+<g class='slot-border'>
+ <line x1="350" y1="364" x2="350" y2="391"/>
+</g>
+<g class='slot-border'>
+ <line x1="409" y1="350" x2="436" y2="350"/>
+</g>
+<g class='slot-border'>
+ <line x1="464" y1="350" x2="491" y2="350"/>
+</g>
+<g class='slot-border'>
+ <line x1="450" y1="309" x2="450" y2="336"/>
+</g>
+<g class='slot-border'>
+ <line x1="450" y1="364" x2="450" y2="391"/>
+</g>
+<g class='slot-border'>
+ <line x1="509" y1="350" x2="536" y2="350"/>
+</g>
+<g class='slot-border'>
+ <line x1="564" y1="350" x2="591" y2="350"/>
+</g>
+<g class='slot-border'>
+ <line x1="550" y1="309" x2="550" y2="336"/>
+</g>
+<g class='slot-border'>
+ <line x1="550" y1="364" x2="550" y2="391"/>
+</g>
+<g class='slot-border'>
+ <line x1="609" y1="350" x2="636" y2="350"/>
+</g>
+<g class='slot-border'>
+ <line x1="664" y1="350" x2="691" y2="350"/>
+</g>
+<g class='slot-border'>
+ <line x1="650" y1="309" x2="650" y2="336"/>
+</g>
+<g class='slot-border'>
+ <line x1="650" y1="364" x2="650" y2="391"/>
+</g>
+<g class='slot-border'>
+ <line x1="709" y1="350" x2="736" y2="350"/>
+</g>
+<g class='slot-border'>
+ <line x1="764" y1="350" x2="791" y2="350"/>
+</g>
+<g class='slot-border'>
+ <line x1="750" y1="309" x2="750" y2="336"/>
+</g>
+<g class='slot-border'>
+ <line x1="750" y1="364" x2="750" y2="391"/>
+</g>
+<g class='slot-border'>
+ <line x1="9" y1="450" x2="36" y2="450"/>
+</g>
+<g class='slot-border'>
+ <line x1="64" y1="450" x2="91" y2="450"/>
+</g>
+<g class='slot-border'>
+ <line x1="50" y1="409" x2="50" y2="436"/>
+</g>
+<g class='slot-border'>
+ <line x1="50" y1="464" x2="50" y2="491"/>
+</g>
+<g class='slot-border'>
+ <line x1="109" y1="450" x2="136" y2="450"/>
+</g>
+<g class='slot-border'>
+ <line x1="164" y1="450" x2="191" y2="450"/>
+</g>
+<g class='slot-border'>
+ <line x1="150" y1="409" x2="150" y2="436"/>
+</g>
+<g class='slot-border'>
+ <line x1="150" y1="464" x2="150" y2="491"/>
+</g>
+<g class='slot-border'>
+ <line x1="209" y1="450" x2="236" y2="450"/>
+</g>
+<g class='slot-border'>
+ <line x1="264" y1="450" x2="291" y2="450"/>
+</g>
+<g class='slot-border'>
+ <line x1="250" y1="409" x2="250" y2="436"/>
+</g>
+<g class='slot-border'>
+ <line x1="250" y1="464" x2="250" y2="491"/>
+</g>
+<g class='slot-border'>
+ <line x1="309" y1="450" x2="336" y2="450"/>
+</g>
+<g class='slot-border'>
+ <line x1="364" y1="450" x2="391" y2="450"/>
+</g>
+<g class='slot-border'>
+ <line x1="350" y1="409" x2="350" y2="436"/>
+</g>
+<g class='slot-border'>
+ <line x1="350" y1="464" x2="350" y2="491"/>
+</g>
+<g class='slot-border'>
+ <line x1="409" y1="450" x2="436" y2="450"/>
+</g>
+<g class='slot-border'>
+ <line x1="464" y1="450" x2="491" y2="450"/>
+</g>
+<g class='slot-border'>
+ <line x1="450" y1="409" x2="450" y2="436"/>
+</g>
+<g class='slot-border'>
+ <line x1="450" y1="464" x2="450" y2="491"/>
+</g>
+<g class='slot-border'>
+ <line x1="509" y1="450" x2="536" y2="450"/>
+</g>
+<g class='slot-border'>
+ <line x1="564" y1="450" x2="591" y2="450"/>
+</g>
+<g class='slot-border'>
+ <line x1="550" y1="409" x2="550" y2="436"/>
+</g>
+<g class='slot-border'>
+ <line x1="550" y1="464" x2="550" y2="491"/>
+</g>
+<g class='slot-border'>
+ <line x1="609" y1="450" x2="636" y2="450"/>
+</g>
+<g class='slot-border'>
+ <line x1="664" y1="450" x2="691" y2="450"/>
+</g>
+<g class='slot-border'>
+ <line x1="650" y1="409" x2="650" y2="436"/>
+</g>
+<g class='slot-border'>
+ <line x1="650" y1="464" x2="650" y2="491"/>
+</g>
+<g class='slot-border'>
+ <line x1="709" y1="450" x2="736" y2="450"/>
+</g>
+<g class='slot-border'>
+ <line x1="764" y1="450" x2="791" y2="450"/>
+</g>
+<g class='slot-border'>
+ <line x1="750" y1="409" x2="750" y2="436"/>
+</g>
+<g class='slot-border'>
+ <line x1="750" y1="464" x2="750" y2="491"/>
+</g>
+<g class='slot-border'>
+ <line x1="9" y1="550" x2="36" y2="550"/>
+</g>
+<g class='slot-border'>
+ <line x1="64" y1="550" x2="91" y2="550"/>
+</g>
+<g class='slot-border'>
+ <line x1="50" y1="509" x2="50" y2="536"/>
+</g>
+<g class='slot-border'>
+ <line x1="50" y1="564" x2="50" y2="591"/>
+</g>
+<g class='slot-border'>
+ <line x1="109" y1="550" x2="136" y2="550"/>
+</g>
+<g class='slot-border'>
+ <line x1="164" y1="550" x2="191" y2="550"/>
+</g>
+<g class='slot-border'>
+ <line x1="150" y1="509" x2="150" y2="536"/>
+</g>
+<g class='slot-border'>
+ <line x1="150" y1="564" x2="150" y2="591"/>
+</g>
+<g class='slot-border'>
+ <line x1="209" y1="550" x2="236" y2="550"/>
+</g>
+<g class='slot-border'>
+ <line x1="264" y1="550" x2="291" y2="550"/>
+</g>
+<g class='slot-border'>
+ <line x1="250" y1="509" x2="250" y2="536"/>
+</g>
+<g class='slot-border'>
+ <line x1="250" y1="564" x2="250" y2="591"/>
+</g>
+<g class='slot-border'>
+ <line x1="309" y1="550" x2="336" y2="550"/>
+</g>
+<g class='slot-border'>
+ <line x1="364" y1="550" x2="391" y2="550"/>
+</g>
+<g class='slot-border'>
+ <line x1="350" y1="509" x2="350" y2="536"/>
+</g>
+<g class='slot-border'>
+ <line x1="350" y1="564" x2="350" y2="591"/>
+</g>
+<g class='slot-border'>
+ <line x1="409" y1="550" x2="436" y2="550"/>
+</g>
+<g class='slot-border'>
+ <line x1="464" y1="550" x2="491" y2="550"/>
+</g>
+<g class='slot-border'>
+ <line x1="450" y1="509" x2="450" y2="536"/>
+</g>
+<g class='slot-border'>
+ <line x1="450" y1="564" x2="450" y2="591"/>
+</g>
+<g class='slot-border'>
+ <line x1="509" y1="550" x2="536" y2="550"/>
+</g>
+<g class='slot-border'>
+ <line x1="564" y1="550" x2="591" y2="550"/>
+</g>
+<g class='slot-border'>
+ <line x1="550" y1="509" x2="550" y2="536"/>
+</g>
+<g class='slot-border'>
+ <line x1="550" y1="564" x2="550" y2="591"/>
+</g>
+<g class='slot-border'>
+ <line x1="609" y1="550" x2="636" y2="550"/>
+</g>
+<g class='slot-border'>
+ <line x1="664" y1="550" x2="691" y2="550"/>
+</g>
+<g class='slot-border'>
+ <line x1="650" y1="509" x2="650" y2="536"/>
+</g>
+<g class='slot-border'>
+ <line x1="650" y1="564" x2="650" y2="591"/>
+</g>
+<g class='slot-border'>
+ <line x1="709" y1="550" x2="736" y2="550"/>
+</g>
+<g class='slot-border'>
+ <line x1="764" y1="550" x2="791" y2="550"/>
+</g>
+<g class='slot-border'>
+ <line x1="750" y1="509" x2="750" y2="536"/>
+</g>
+<g class='slot-border'>
+ <line x1="750" y1="564" x2="750" y2="591"/>
+</g>
+<g class='slot-border'>
+ <line x1="9" y1="650" x2="36" y2="650"/>
+</g>
+<g class='slot-border'>
+ <line x1="64" y1="650" x2="91" y2="650"/>
+</g>
+<g class='slot-border'>
+ <line x1="50" y1="609" x2="50" y2="636"/>
+</g>
+<g class='slot-border'>
+ <line x1="50" y1="664" x2="50" y2="691"/>
+</g>
+<g class='slot-border'>
+ <line x1="109" y1="650" x2="136" y2="650"/>
+</g>
+<g class='slot-border'>
+ <line x1="164" y1="650" x2="191" y2="650"/>
+</g>
+<g class='slot-border'>
+ <line x1="150" y1="609" x2="150" y2="636"/>
+</g>
+<g class='slot-border'>
+ <line x1="150" y1="664" x2="150" y2="691"/>
+</g>
+<g class='slot-border'>
+ <line x1="209" y1="650" x2="236" y2="650"/>
+</g>
+<g class='slot-border'>
+ <line x1="264" y1="650" x2="291" y2="650"/>
+</g>
+<g class='slot-border'>
+ <line x1="250" y1="609" x2="250" y2="636"/>
+</g>
+<g class='slot-border'>
+ <line x1="250" y1="664" x2="250" y2="691"/>
+</g>
+<g class='slot-border'>
+ <line x1="309" y1="650" x2="336" y2="650"/>
+</g>
+<g class='slot-border'>
+ <line x1="364" y1="650" x2="391" y2="650"/>
+</g>
+<g class='slot-border'>
+ <line x1="350" y1="609" x2="350" y2="636"/>
+</g>
+<g class='slot-border'>
+ <line x1="350" y1="664" x2="350" y2="691"/>
+</g>
+<g class='slot-border'>
+ <line x1="409" y1="650" x2="436" y2="650"/>
+</g>
+<g class='slot-border'>
+ <line x1="464" y1="650" x2="491" y2="650"/>
+</g>
+<g class='slot-border'>
+ <line x1="450" y1="609" x2="450" y2="636"/>
+</g>
+<g class='slot-border'>
+ <line x1="450" y1="664" x2="450" y2="691"/>
+</g>
+<g class='slot-border'>
+ <line x1="509" y1="650" x2="536" y2="650"/>
+</g>
+<g class='slot-border'>
+ <line x1="564" y1="650" x2="591" y2="650"/>
+</g>
+<g class='slot-border'>
+ <line x1="550" y1="609" x2="550" y2="636"/>
+</g>
+<g class='slot-border'>
+ <line x1="550" y1="664" x2="550" y2="691"/>
+</g>
+<g class='slot-border'>
+ <line x1="609" y1="650" x2="636" y2="650"/>
+</g>
+<g class='slot-border'>
+ <line x1="664" y1="650" x2="691" y2="650"/>
+</g>
+<g class='slot-border'>
+ <line x1="650" y1="609" x2="650" y2="636"/>
+</g>
+<g class='slot-border'>
+ <line x1="650" y1="664" x2="650" y2="691"/>
+</g>
+<g class='slot-border'>
+ <line x1="709" y1="650" x2="736" y2="650"/>
+</g>
+<g class='slot-border'>
+ <line x1="764" y1="650" x2="791" y2="650"/>
+</g>
+<g class='slot-border'>
+ <line x1="750" y1="609" x2="750" y2="636"/>
+</g>
+<g class='slot-border'>
+ <line x1="750" y1="664" x2="750" y2="691"/>
+</g>
+<g class='slot-border'>
+ <line x1="9" y1="750" x2="36" y2="750"/>
+</g>
+<g class='slot-border'>
+ <line x1="64" y1="750" x2="91" y2="750"/>
+</g>
+<g class='slot-border'>
+ <line x1="50" y1="709" x2="50" y2="736"/>
+</g>
+<g class='slot-border'>
+ <line x1="50" y1="764" x2="50" y2="791"/>
+</g>
+<g class='slot-border'>
+ <line x1="109" y1="750" x2="136" y2="750"/>
+</g>
+<g class='slot-border'>
+ <line x1="164" y1="750" x2="191" y2="750"/>
+</g>
+<g class='slot-border'>
+ <line x1="150" y1="709" x2="150" y2="736"/>
+</g>
+<g class='slot-border'>
+ <line x1="150" y1="764" x2="150" y2="791"/>
+</g>
+<g class='slot-border'>
+ <line x1="209" y1="750" x2="236" y2="750"/>
+</g>
+<g class='slot-border'>
+ <line x1="264" y1="750" x2="291" y2="750"/>
+</g>
+<g class='slot-border'>
+ <line x1="250" y1="709" x2="250" y2="736"/>
+</g>
+<g class='slot-border'>
+ <line x1="250" y1="764" x2="250" y2="791"/>
+</g>
+<g class='slot-border'>
+ <line x1="309" y1="750" x2="336" y2="750"/>
+</g>
+<g class='slot-border'>
+ <line x1="364" y1="750" x2="391" y2="750"/>
+</g>
+<g class='slot-border'>
+ <line x1="350" y1="709" x2="350" y2="736"/>
+</g>
+<g class='slot-border'>
+ <line x1="350" y1="764" x2="350" y2="791"/>
+</g>
+<g class='slot-border'>
+ <line x1="409" y1="750" x2="436" y2="750"/>
+</g>
+<g class='slot-border'>
+ <line x1="464" y1="750" x2="491" y2="750"/>
+</g>
+<g class='slot-border'>
+ <line x1="450" y1="709" x2="450" y2="736"/>
+</g>
+<g class='slot-border'>
+ <line x1="450" y1="764" x2="450" y2="791"/>
+</g>
+<g class='slot-border'>
+ <line x1="509" y1="750" x2="536" y2="750"/>
+</g>
+<g class='slot-border'>
+ <line x1="564" y1="750" x2="591" y2="750"/>
+</g>
+<g class='slot-border'>
+ <line x1="550" y1="709" x2="550" y2="736"/>
+</g>
+<g class='slot-border'>
+ <line x1="550" y1="764" x2="550" y2="791"/>
+</g>
+<g class='slot-border'>
+ <line x1="609" y1="750" x2="636" y2="750"/>
+</g>
+<g class='slot-border'>
+ <line x1="664" y1="750" x2="691" y2="750"/>
+</g>
+<g class='slot-border'>
+ <line x1="650" y1="709" x2="650" y2="736"/>
+</g>
+<g class='slot-border'>
+ <line x1="650" y1="764" x2="650" y2="791"/>
+</g>
+<g class='slot-border'>
+ <line x1="709" y1="750" x2="736" y2="750"/>
+</g>
+<g class='slot-border'>
+ <line x1="764" y1="750" x2="791" y2="750"/>
+</g>
+<g class='slot-border'>
+ <line x1="750" y1="709" x2="750" y2="736"/>
+</g>
+<g class='slot-border'>
+ <line x1="750" y1="764" x2="750" y2="791"/>
+</g>
+</g> <!-- main board -->
+
+<!-- tokens -->
+<g> 
+
+
+<a class='south-token_base south-token_in-play' id='token-s1'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-s1' class='south-stone-icon_copied' xlink:href='#south-pawn_proto'/>
+<use id='knight-s1' class='south-stone-icon_copied' xlink:href='#south-knight_proto'/>
+<use id='bishop-s1' class='south-stone-icon_copied' xlink:href='#south-bishop_proto'/>
+<use id='rook-s1' class='south-stone-icon_copied' xlink:href='#south-rook_proto'/>
+<use id='jack-s1' class='south-stone-icon_copied' xlink:href='#south-jack_proto'/>
+<use id='ace-s1' class='south-stone-icon_copied' xlink:href='#south-ace_proto'/>
+<use id='queen-s1' class='south-stone-icon_copied' xlink:href='#south-queen_proto'/>
+<use id='king-s1' class='south-stone-icon_copied' xlink:href='#south-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='north-token_base north-token_in-play' id='token-n1'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-n1' class='north-stone-icon_copied' xlink:href='#north-pawn_proto'/>
+<use id='knight-n1' class='north-stone-icon_copied' xlink:href='#north-knight_proto'/>
+<use id='bishop-n1' class='north-stone-icon_copied' xlink:href='#north-bishop_proto'/>
+<use id='rook-n1' class='north-stone-icon_copied' xlink:href='#north-rook_proto'/>
+<use id='jack-n1' class='north-stone-icon_copied' xlink:href='#north-jack_proto'/>
+<use id='ace-n1' class='north-stone-icon_copied' xlink:href='#north-ace_proto'/>
+<use id='queen-n1' class='north-stone-icon_copied' xlink:href='#north-queen_proto'/>
+<use id='king-n1' class='north-stone-icon_copied' xlink:href='#north-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='south-token_base south-token_in-play' id='token-s2'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-s2' class='south-stone-icon_copied' xlink:href='#south-pawn_proto'/>
+<use id='knight-s2' class='south-stone-icon_copied' xlink:href='#south-knight_proto'/>
+<use id='bishop-s2' class='south-stone-icon_copied' xlink:href='#south-bishop_proto'/>
+<use id='rook-s2' class='south-stone-icon_copied' xlink:href='#south-rook_proto'/>
+<use id='jack-s2' class='south-stone-icon_copied' xlink:href='#south-jack_proto'/>
+<use id='ace-s2' class='south-stone-icon_copied' xlink:href='#south-ace_proto'/>
+<use id='queen-s2' class='south-stone-icon_copied' xlink:href='#south-queen_proto'/>
+<use id='king-s2' class='south-stone-icon_copied' xlink:href='#south-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='north-token_base north-token_in-play' id='token-n2'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-n2' class='north-stone-icon_copied' xlink:href='#north-pawn_proto'/>
+<use id='knight-n2' class='north-stone-icon_copied' xlink:href='#north-knight_proto'/>
+<use id='bishop-n2' class='north-stone-icon_copied' xlink:href='#north-bishop_proto'/>
+<use id='rook-n2' class='north-stone-icon_copied' xlink:href='#north-rook_proto'/>
+<use id='jack-n2' class='north-stone-icon_copied' xlink:href='#north-jack_proto'/>
+<use id='ace-n2' class='north-stone-icon_copied' xlink:href='#north-ace_proto'/>
+<use id='queen-n2' class='north-stone-icon_copied' xlink:href='#north-queen_proto'/>
+<use id='king-n2' class='north-stone-icon_copied' xlink:href='#north-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='south-token_base south-token_in-play' id='token-s3'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-s3' class='south-stone-icon_copied' xlink:href='#south-pawn_proto'/>
+<use id='knight-s3' class='south-stone-icon_copied' xlink:href='#south-knight_proto'/>
+<use id='bishop-s3' class='south-stone-icon_copied' xlink:href='#south-bishop_proto'/>
+<use id='rook-s3' class='south-stone-icon_copied' xlink:href='#south-rook_proto'/>
+<use id='jack-s3' class='south-stone-icon_copied' xlink:href='#south-jack_proto'/>
+<use id='ace-s3' class='south-stone-icon_copied' xlink:href='#south-ace_proto'/>
+<use id='queen-s3' class='south-stone-icon_copied' xlink:href='#south-queen_proto'/>
+<use id='king-s3' class='south-stone-icon_copied' xlink:href='#south-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='north-token_base north-token_in-play' id='token-n3'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-n3' class='north-stone-icon_copied' xlink:href='#north-pawn_proto'/>
+<use id='knight-n3' class='north-stone-icon_copied' xlink:href='#north-knight_proto'/>
+<use id='bishop-n3' class='north-stone-icon_copied' xlink:href='#north-bishop_proto'/>
+<use id='rook-n3' class='north-stone-icon_copied' xlink:href='#north-rook_proto'/>
+<use id='jack-n3' class='north-stone-icon_copied' xlink:href='#north-jack_proto'/>
+<use id='ace-n3' class='north-stone-icon_copied' xlink:href='#north-ace_proto'/>
+<use id='queen-n3' class='north-stone-icon_copied' xlink:href='#north-queen_proto'/>
+<use id='king-n3' class='north-stone-icon_copied' xlink:href='#north-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='south-token_base south-token_in-play' id='token-s4'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-s4' class='south-stone-icon_copied' xlink:href='#south-pawn_proto'/>
+<use id='knight-s4' class='south-stone-icon_copied' xlink:href='#south-knight_proto'/>
+<use id='bishop-s4' class='south-stone-icon_copied' xlink:href='#south-bishop_proto'/>
+<use id='rook-s4' class='south-stone-icon_copied' xlink:href='#south-rook_proto'/>
+<use id='jack-s4' class='south-stone-icon_copied' xlink:href='#south-jack_proto'/>
+<use id='ace-s4' class='south-stone-icon_copied' xlink:href='#south-ace_proto'/>
+<use id='queen-s4' class='south-stone-icon_copied' xlink:href='#south-queen_proto'/>
+<use id='king-s4' class='south-stone-icon_copied' xlink:href='#south-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='north-token_base north-token_in-play' id='token-n4'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-n4' class='north-stone-icon_copied' xlink:href='#north-pawn_proto'/>
+<use id='knight-n4' class='north-stone-icon_copied' xlink:href='#north-knight_proto'/>
+<use id='bishop-n4' class='north-stone-icon_copied' xlink:href='#north-bishop_proto'/>
+<use id='rook-n4' class='north-stone-icon_copied' xlink:href='#north-rook_proto'/>
+<use id='jack-n4' class='north-stone-icon_copied' xlink:href='#north-jack_proto'/>
+<use id='ace-n4' class='north-stone-icon_copied' xlink:href='#north-ace_proto'/>
+<use id='queen-n4' class='north-stone-icon_copied' xlink:href='#north-queen_proto'/>
+<use id='king-n4' class='north-stone-icon_copied' xlink:href='#north-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='south-token_base south-token_in-play' id='token-s5'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-s5' class='south-stone-icon_copied' xlink:href='#south-pawn_proto'/>
+<use id='knight-s5' class='south-stone-icon_copied' xlink:href='#south-knight_proto'/>
+<use id='bishop-s5' class='south-stone-icon_copied' xlink:href='#south-bishop_proto'/>
+<use id='rook-s5' class='south-stone-icon_copied' xlink:href='#south-rook_proto'/>
+<use id='jack-s5' class='south-stone-icon_copied' xlink:href='#south-jack_proto'/>
+<use id='ace-s5' class='south-stone-icon_copied' xlink:href='#south-ace_proto'/>
+<use id='queen-s5' class='south-stone-icon_copied' xlink:href='#south-queen_proto'/>
+<use id='king-s5' class='south-stone-icon_copied' xlink:href='#south-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='north-token_base north-token_in-play' id='token-n5'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-n5' class='north-stone-icon_copied' xlink:href='#north-pawn_proto'/>
+<use id='knight-n5' class='north-stone-icon_copied' xlink:href='#north-knight_proto'/>
+<use id='bishop-n5' class='north-stone-icon_copied' xlink:href='#north-bishop_proto'/>
+<use id='rook-n5' class='north-stone-icon_copied' xlink:href='#north-rook_proto'/>
+<use id='jack-n5' class='north-stone-icon_copied' xlink:href='#north-jack_proto'/>
+<use id='ace-n5' class='north-stone-icon_copied' xlink:href='#north-ace_proto'/>
+<use id='queen-n5' class='north-stone-icon_copied' xlink:href='#north-queen_proto'/>
+<use id='king-n5' class='north-stone-icon_copied' xlink:href='#north-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='south-token_base south-token_in-play' id='token-s6'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-s6' class='south-stone-icon_copied' xlink:href='#south-pawn_proto'/>
+<use id='knight-s6' class='south-stone-icon_copied' xlink:href='#south-knight_proto'/>
+<use id='bishop-s6' class='south-stone-icon_copied' xlink:href='#south-bishop_proto'/>
+<use id='rook-s6' class='south-stone-icon_copied' xlink:href='#south-rook_proto'/>
+<use id='jack-s6' class='south-stone-icon_copied' xlink:href='#south-jack_proto'/>
+<use id='ace-s6' class='south-stone-icon_copied' xlink:href='#south-ace_proto'/>
+<use id='queen-s6' class='south-stone-icon_copied' xlink:href='#south-queen_proto'/>
+<use id='king-s6' class='south-stone-icon_copied' xlink:href='#south-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='north-token_base north-token_in-play' id='token-n6'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-n6' class='north-stone-icon_copied' xlink:href='#north-pawn_proto'/>
+<use id='knight-n6' class='north-stone-icon_copied' xlink:href='#north-knight_proto'/>
+<use id='bishop-n6' class='north-stone-icon_copied' xlink:href='#north-bishop_proto'/>
+<use id='rook-n6' class='north-stone-icon_copied' xlink:href='#north-rook_proto'/>
+<use id='jack-n6' class='north-stone-icon_copied' xlink:href='#north-jack_proto'/>
+<use id='ace-n6' class='north-stone-icon_copied' xlink:href='#north-ace_proto'/>
+<use id='queen-n6' class='north-stone-icon_copied' xlink:href='#north-queen_proto'/>
+<use id='king-n6' class='north-stone-icon_copied' xlink:href='#north-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='south-token_base south-token_in-play' id='token-s7'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-s7' class='south-stone-icon_copied' xlink:href='#south-pawn_proto'/>
+<use id='knight-s7' class='south-stone-icon_copied' xlink:href='#south-knight_proto'/>
+<use id='bishop-s7' class='south-stone-icon_copied' xlink:href='#south-bishop_proto'/>
+<use id='rook-s7' class='south-stone-icon_copied' xlink:href='#south-rook_proto'/>
+<use id='jack-s7' class='south-stone-icon_copied' xlink:href='#south-jack_proto'/>
+<use id='ace-s7' class='south-stone-icon_copied' xlink:href='#south-ace_proto'/>
+<use id='queen-s7' class='south-stone-icon_copied' xlink:href='#south-queen_proto'/>
+<use id='king-s7' class='south-stone-icon_copied' xlink:href='#south-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='north-token_base north-token_in-play' id='token-n7'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-n7' class='north-stone-icon_copied' xlink:href='#north-pawn_proto'/>
+<use id='knight-n7' class='north-stone-icon_copied' xlink:href='#north-knight_proto'/>
+<use id='bishop-n7' class='north-stone-icon_copied' xlink:href='#north-bishop_proto'/>
+<use id='rook-n7' class='north-stone-icon_copied' xlink:href='#north-rook_proto'/>
+<use id='jack-n7' class='north-stone-icon_copied' xlink:href='#north-jack_proto'/>
+<use id='ace-n7' class='north-stone-icon_copied' xlink:href='#north-ace_proto'/>
+<use id='queen-n7' class='north-stone-icon_copied' xlink:href='#north-queen_proto'/>
+<use id='king-n7' class='north-stone-icon_copied' xlink:href='#north-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='south-token_base south-token_in-play' id='token-s8'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-s8' class='south-stone-icon_copied' xlink:href='#south-pawn_proto'/>
+<use id='knight-s8' class='south-stone-icon_copied' xlink:href='#south-knight_proto'/>
+<use id='bishop-s8' class='south-stone-icon_copied' xlink:href='#south-bishop_proto'/>
+<use id='rook-s8' class='south-stone-icon_copied' xlink:href='#south-rook_proto'/>
+<use id='jack-s8' class='south-stone-icon_copied' xlink:href='#south-jack_proto'/>
+<use id='ace-s8' class='south-stone-icon_copied' xlink:href='#south-ace_proto'/>
+<use id='queen-s8' class='south-stone-icon_copied' xlink:href='#south-queen_proto'/>
+<use id='king-s8' class='south-stone-icon_copied' xlink:href='#south-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='north-token_base north-token_in-play' id='token-n8'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-n8' class='north-stone-icon_copied' xlink:href='#north-pawn_proto'/>
+<use id='knight-n8' class='north-stone-icon_copied' xlink:href='#north-knight_proto'/>
+<use id='bishop-n8' class='north-stone-icon_copied' xlink:href='#north-bishop_proto'/>
+<use id='rook-n8' class='north-stone-icon_copied' xlink:href='#north-rook_proto'/>
+<use id='jack-n8' class='north-stone-icon_copied' xlink:href='#north-jack_proto'/>
+<use id='ace-n8' class='north-stone-icon_copied' xlink:href='#north-ace_proto'/>
+<use id='queen-n8' class='north-stone-icon_copied' xlink:href='#north-queen_proto'/>
+<use id='king-n8' class='north-stone-icon_copied' xlink:href='#north-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='south-token_base south-token_in-play' id='token-s9'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-s9' class='south-stone-icon_copied' xlink:href='#south-pawn_proto'/>
+<use id='knight-s9' class='south-stone-icon_copied' xlink:href='#south-knight_proto'/>
+<use id='bishop-s9' class='south-stone-icon_copied' xlink:href='#south-bishop_proto'/>
+<use id='rook-s9' class='south-stone-icon_copied' xlink:href='#south-rook_proto'/>
+<use id='jack-s9' class='south-stone-icon_copied' xlink:href='#south-jack_proto'/>
+<use id='ace-s9' class='south-stone-icon_copied' xlink:href='#south-ace_proto'/>
+<use id='queen-s9' class='south-stone-icon_copied' xlink:href='#south-queen_proto'/>
+<use id='king-s9' class='south-stone-icon_copied' xlink:href='#south-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='north-token_base north-token_in-play' id='token-n9'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-n9' class='north-stone-icon_copied' xlink:href='#north-pawn_proto'/>
+<use id='knight-n9' class='north-stone-icon_copied' xlink:href='#north-knight_proto'/>
+<use id='bishop-n9' class='north-stone-icon_copied' xlink:href='#north-bishop_proto'/>
+<use id='rook-n9' class='north-stone-icon_copied' xlink:href='#north-rook_proto'/>
+<use id='jack-n9' class='north-stone-icon_copied' xlink:href='#north-jack_proto'/>
+<use id='ace-n9' class='north-stone-icon_copied' xlink:href='#north-ace_proto'/>
+<use id='queen-n9' class='north-stone-icon_copied' xlink:href='#north-queen_proto'/>
+<use id='king-n9' class='north-stone-icon_copied' xlink:href='#north-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='south-token_base south-token_in-play' id='token-s10'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-s10' class='south-stone-icon_copied' xlink:href='#south-pawn_proto'/>
+<use id='knight-s10' class='south-stone-icon_copied' xlink:href='#south-knight_proto'/>
+<use id='bishop-s10' class='south-stone-icon_copied' xlink:href='#south-bishop_proto'/>
+<use id='rook-s10' class='south-stone-icon_copied' xlink:href='#south-rook_proto'/>
+<use id='jack-s10' class='south-stone-icon_copied' xlink:href='#south-jack_proto'/>
+<use id='ace-s10' class='south-stone-icon_copied' xlink:href='#south-ace_proto'/>
+<use id='queen-s10' class='south-stone-icon_copied' xlink:href='#south-queen_proto'/>
+<use id='king-s10' class='south-stone-icon_copied' xlink:href='#south-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='north-token_base north-token_in-play' id='token-n10'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-n10' class='north-stone-icon_copied' xlink:href='#north-pawn_proto'/>
+<use id='knight-n10' class='north-stone-icon_copied' xlink:href='#north-knight_proto'/>
+<use id='bishop-n10' class='north-stone-icon_copied' xlink:href='#north-bishop_proto'/>
+<use id='rook-n10' class='north-stone-icon_copied' xlink:href='#north-rook_proto'/>
+<use id='jack-n10' class='north-stone-icon_copied' xlink:href='#north-jack_proto'/>
+<use id='ace-n10' class='north-stone-icon_copied' xlink:href='#north-ace_proto'/>
+<use id='queen-n10' class='north-stone-icon_copied' xlink:href='#north-queen_proto'/>
+<use id='king-n10' class='north-stone-icon_copied' xlink:href='#north-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='south-token_base south-token_in-play' id='token-s11'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-s11' class='south-stone-icon_copied' xlink:href='#south-pawn_proto'/>
+<use id='knight-s11' class='south-stone-icon_copied' xlink:href='#south-knight_proto'/>
+<use id='bishop-s11' class='south-stone-icon_copied' xlink:href='#south-bishop_proto'/>
+<use id='rook-s11' class='south-stone-icon_copied' xlink:href='#south-rook_proto'/>
+<use id='jack-s11' class='south-stone-icon_copied' xlink:href='#south-jack_proto'/>
+<use id='ace-s11' class='south-stone-icon_copied' xlink:href='#south-ace_proto'/>
+<use id='queen-s11' class='south-stone-icon_copied' xlink:href='#south-queen_proto'/>
+<use id='king-s11' class='south-stone-icon_copied' xlink:href='#south-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='north-token_base north-token_in-play' id='token-n11'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-n11' class='north-stone-icon_copied' xlink:href='#north-pawn_proto'/>
+<use id='knight-n11' class='north-stone-icon_copied' xlink:href='#north-knight_proto'/>
+<use id='bishop-n11' class='north-stone-icon_copied' xlink:href='#north-bishop_proto'/>
+<use id='rook-n11' class='north-stone-icon_copied' xlink:href='#north-rook_proto'/>
+<use id='jack-n11' class='north-stone-icon_copied' xlink:href='#north-jack_proto'/>
+<use id='ace-n11' class='north-stone-icon_copied' xlink:href='#north-ace_proto'/>
+<use id='queen-n11' class='north-stone-icon_copied' xlink:href='#north-queen_proto'/>
+<use id='king-n11' class='north-stone-icon_copied' xlink:href='#north-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='south-token_base south-token_in-play' id='token-s12'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-s12' class='south-stone-icon_copied' xlink:href='#south-pawn_proto'/>
+<use id='knight-s12' class='south-stone-icon_copied' xlink:href='#south-knight_proto'/>
+<use id='bishop-s12' class='south-stone-icon_copied' xlink:href='#south-bishop_proto'/>
+<use id='rook-s12' class='south-stone-icon_copied' xlink:href='#south-rook_proto'/>
+<use id='jack-s12' class='south-stone-icon_copied' xlink:href='#south-jack_proto'/>
+<use id='ace-s12' class='south-stone-icon_copied' xlink:href='#south-ace_proto'/>
+<use id='queen-s12' class='south-stone-icon_copied' xlink:href='#south-queen_proto'/>
+<use id='king-s12' class='south-stone-icon_copied' xlink:href='#south-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='north-token_base north-token_in-play' id='token-n12'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-n12' class='north-stone-icon_copied' xlink:href='#north-pawn_proto'/>
+<use id='knight-n12' class='north-stone-icon_copied' xlink:href='#north-knight_proto'/>
+<use id='bishop-n12' class='north-stone-icon_copied' xlink:href='#north-bishop_proto'/>
+<use id='rook-n12' class='north-stone-icon_copied' xlink:href='#north-rook_proto'/>
+<use id='jack-n12' class='north-stone-icon_copied' xlink:href='#north-jack_proto'/>
+<use id='ace-n12' class='north-stone-icon_copied' xlink:href='#north-ace_proto'/>
+<use id='queen-n12' class='north-stone-icon_copied' xlink:href='#north-queen_proto'/>
+<use id='king-n12' class='north-stone-icon_copied' xlink:href='#north-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='south-token_base south-token_in-play' id='token-s13'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-s13' class='south-stone-icon_copied' xlink:href='#south-pawn_proto'/>
+<use id='knight-s13' class='south-stone-icon_copied' xlink:href='#south-knight_proto'/>
+<use id='bishop-s13' class='south-stone-icon_copied' xlink:href='#south-bishop_proto'/>
+<use id='rook-s13' class='south-stone-icon_copied' xlink:href='#south-rook_proto'/>
+<use id='jack-s13' class='south-stone-icon_copied' xlink:href='#south-jack_proto'/>
+<use id='ace-s13' class='south-stone-icon_copied' xlink:href='#south-ace_proto'/>
+<use id='queen-s13' class='south-stone-icon_copied' xlink:href='#south-queen_proto'/>
+<use id='king-s13' class='south-stone-icon_copied' xlink:href='#south-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='north-token_base north-token_in-play' id='token-n13'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-n13' class='north-stone-icon_copied' xlink:href='#north-pawn_proto'/>
+<use id='knight-n13' class='north-stone-icon_copied' xlink:href='#north-knight_proto'/>
+<use id='bishop-n13' class='north-stone-icon_copied' xlink:href='#north-bishop_proto'/>
+<use id='rook-n13' class='north-stone-icon_copied' xlink:href='#north-rook_proto'/>
+<use id='jack-n13' class='north-stone-icon_copied' xlink:href='#north-jack_proto'/>
+<use id='ace-n13' class='north-stone-icon_copied' xlink:href='#north-ace_proto'/>
+<use id='queen-n13' class='north-stone-icon_copied' xlink:href='#north-queen_proto'/>
+<use id='king-n13' class='north-stone-icon_copied' xlink:href='#north-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='south-token_base south-token_in-play' id='token-s14'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-s14' class='south-stone-icon_copied' xlink:href='#south-pawn_proto'/>
+<use id='knight-s14' class='south-stone-icon_copied' xlink:href='#south-knight_proto'/>
+<use id='bishop-s14' class='south-stone-icon_copied' xlink:href='#south-bishop_proto'/>
+<use id='rook-s14' class='south-stone-icon_copied' xlink:href='#south-rook_proto'/>
+<use id='jack-s14' class='south-stone-icon_copied' xlink:href='#south-jack_proto'/>
+<use id='ace-s14' class='south-stone-icon_copied' xlink:href='#south-ace_proto'/>
+<use id='queen-s14' class='south-stone-icon_copied' xlink:href='#south-queen_proto'/>
+<use id='king-s14' class='south-stone-icon_copied' xlink:href='#south-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='north-token_base north-token_in-play' id='token-n14'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-n14' class='north-stone-icon_copied' xlink:href='#north-pawn_proto'/>
+<use id='knight-n14' class='north-stone-icon_copied' xlink:href='#north-knight_proto'/>
+<use id='bishop-n14' class='north-stone-icon_copied' xlink:href='#north-bishop_proto'/>
+<use id='rook-n14' class='north-stone-icon_copied' xlink:href='#north-rook_proto'/>
+<use id='jack-n14' class='north-stone-icon_copied' xlink:href='#north-jack_proto'/>
+<use id='ace-n14' class='north-stone-icon_copied' xlink:href='#north-ace_proto'/>
+<use id='queen-n14' class='north-stone-icon_copied' xlink:href='#north-queen_proto'/>
+<use id='king-n14' class='north-stone-icon_copied' xlink:href='#north-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='south-token_base south-token_in-play' id='token-s15'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-s15' class='south-stone-icon_copied' xlink:href='#south-pawn_proto'/>
+<use id='knight-s15' class='south-stone-icon_copied' xlink:href='#south-knight_proto'/>
+<use id='bishop-s15' class='south-stone-icon_copied' xlink:href='#south-bishop_proto'/>
+<use id='rook-s15' class='south-stone-icon_copied' xlink:href='#south-rook_proto'/>
+<use id='jack-s15' class='south-stone-icon_copied' xlink:href='#south-jack_proto'/>
+<use id='ace-s15' class='south-stone-icon_copied' xlink:href='#south-ace_proto'/>
+<use id='queen-s15' class='south-stone-icon_copied' xlink:href='#south-queen_proto'/>
+<use id='king-s15' class='south-stone-icon_copied' xlink:href='#south-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='north-token_base north-token_in-play' id='token-n15'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-n15' class='north-stone-icon_copied' xlink:href='#north-pawn_proto'/>
+<use id='knight-n15' class='north-stone-icon_copied' xlink:href='#north-knight_proto'/>
+<use id='bishop-n15' class='north-stone-icon_copied' xlink:href='#north-bishop_proto'/>
+<use id='rook-n15' class='north-stone-icon_copied' xlink:href='#north-rook_proto'/>
+<use id='jack-n15' class='north-stone-icon_copied' xlink:href='#north-jack_proto'/>
+<use id='ace-n15' class='north-stone-icon_copied' xlink:href='#north-ace_proto'/>
+<use id='queen-n15' class='north-stone-icon_copied' xlink:href='#north-queen_proto'/>
+<use id='king-n15' class='north-stone-icon_copied' xlink:href='#north-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='south-token_base south-token_in-play' id='token-s16'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-s16' class='south-stone-icon_copied' xlink:href='#south-pawn_proto'/>
+<use id='knight-s16' class='south-stone-icon_copied' xlink:href='#south-knight_proto'/>
+<use id='bishop-s16' class='south-stone-icon_copied' xlink:href='#south-bishop_proto'/>
+<use id='rook-s16' class='south-stone-icon_copied' xlink:href='#south-rook_proto'/>
+<use id='jack-s16' class='south-stone-icon_copied' xlink:href='#south-jack_proto'/>
+<use id='ace-s16' class='south-stone-icon_copied' xlink:href='#south-ace_proto'/>
+<use id='queen-s16' class='south-stone-icon_copied' xlink:href='#south-queen_proto'/>
+<use id='king-s16' class='south-stone-icon_copied' xlink:href='#south-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='north-token_base north-token_in-play' id='token-n16'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-n16' class='north-stone-icon_copied' xlink:href='#north-pawn_proto'/>
+<use id='knight-n16' class='north-stone-icon_copied' xlink:href='#north-knight_proto'/>
+<use id='bishop-n16' class='north-stone-icon_copied' xlink:href='#north-bishop_proto'/>
+<use id='rook-n16' class='north-stone-icon_copied' xlink:href='#north-rook_proto'/>
+<use id='jack-n16' class='north-stone-icon_copied' xlink:href='#north-jack_proto'/>
+<use id='ace-n16' class='north-stone-icon_copied' xlink:href='#north-ace_proto'/>
+<use id='queen-n16' class='north-stone-icon_copied' xlink:href='#north-queen_proto'/>
+<use id='king-n16' class='north-stone-icon_copied' xlink:href='#north-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='south-token_base south-token_in-play' id='token-s17'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-s17' class='south-stone-icon_copied' xlink:href='#south-pawn_proto'/>
+<use id='knight-s17' class='south-stone-icon_copied' xlink:href='#south-knight_proto'/>
+<use id='bishop-s17' class='south-stone-icon_copied' xlink:href='#south-bishop_proto'/>
+<use id='rook-s17' class='south-stone-icon_copied' xlink:href='#south-rook_proto'/>
+<use id='jack-s17' class='south-stone-icon_copied' xlink:href='#south-jack_proto'/>
+<use id='ace-s17' class='south-stone-icon_copied' xlink:href='#south-ace_proto'/>
+<use id='queen-s17' class='south-stone-icon_copied' xlink:href='#south-queen_proto'/>
+<use id='king-s17' class='south-stone-icon_copied' xlink:href='#south-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='north-token_base north-token_in-play' id='token-n17'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-n17' class='north-stone-icon_copied' xlink:href='#north-pawn_proto'/>
+<use id='knight-n17' class='north-stone-icon_copied' xlink:href='#north-knight_proto'/>
+<use id='bishop-n17' class='north-stone-icon_copied' xlink:href='#north-bishop_proto'/>
+<use id='rook-n17' class='north-stone-icon_copied' xlink:href='#north-rook_proto'/>
+<use id='jack-n17' class='north-stone-icon_copied' xlink:href='#north-jack_proto'/>
+<use id='ace-n17' class='north-stone-icon_copied' xlink:href='#north-ace_proto'/>
+<use id='queen-n17' class='north-stone-icon_copied' xlink:href='#north-queen_proto'/>
+<use id='king-n17' class='north-stone-icon_copied' xlink:href='#north-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='south-token_base south-token_in-play' id='token-s18'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-s18' class='south-stone-icon_copied' xlink:href='#south-pawn_proto'/>
+<use id='knight-s18' class='south-stone-icon_copied' xlink:href='#south-knight_proto'/>
+<use id='bishop-s18' class='south-stone-icon_copied' xlink:href='#south-bishop_proto'/>
+<use id='rook-s18' class='south-stone-icon_copied' xlink:href='#south-rook_proto'/>
+<use id='jack-s18' class='south-stone-icon_copied' xlink:href='#south-jack_proto'/>
+<use id='ace-s18' class='south-stone-icon_copied' xlink:href='#south-ace_proto'/>
+<use id='queen-s18' class='south-stone-icon_copied' xlink:href='#south-queen_proto'/>
+<use id='king-s18' class='south-stone-icon_copied' xlink:href='#south-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='north-token_base north-token_in-play' id='token-n18'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-n18' class='north-stone-icon_copied' xlink:href='#north-pawn_proto'/>
+<use id='knight-n18' class='north-stone-icon_copied' xlink:href='#north-knight_proto'/>
+<use id='bishop-n18' class='north-stone-icon_copied' xlink:href='#north-bishop_proto'/>
+<use id='rook-n18' class='north-stone-icon_copied' xlink:href='#north-rook_proto'/>
+<use id='jack-n18' class='north-stone-icon_copied' xlink:href='#north-jack_proto'/>
+<use id='ace-n18' class='north-stone-icon_copied' xlink:href='#north-ace_proto'/>
+<use id='queen-n18' class='north-stone-icon_copied' xlink:href='#north-queen_proto'/>
+<use id='king-n18' class='north-stone-icon_copied' xlink:href='#north-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='south-token_base south-token_in-play' id='token-s19'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-s19' class='south-stone-icon_copied' xlink:href='#south-pawn_proto'/>
+<use id='knight-s19' class='south-stone-icon_copied' xlink:href='#south-knight_proto'/>
+<use id='bishop-s19' class='south-stone-icon_copied' xlink:href='#south-bishop_proto'/>
+<use id='rook-s19' class='south-stone-icon_copied' xlink:href='#south-rook_proto'/>
+<use id='jack-s19' class='south-stone-icon_copied' xlink:href='#south-jack_proto'/>
+<use id='ace-s19' class='south-stone-icon_copied' xlink:href='#south-ace_proto'/>
+<use id='queen-s19' class='south-stone-icon_copied' xlink:href='#south-queen_proto'/>
+<use id='king-s19' class='south-stone-icon_copied' xlink:href='#south-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='north-token_base north-token_in-play' id='token-n19'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-n19' class='north-stone-icon_copied' xlink:href='#north-pawn_proto'/>
+<use id='knight-n19' class='north-stone-icon_copied' xlink:href='#north-knight_proto'/>
+<use id='bishop-n19' class='north-stone-icon_copied' xlink:href='#north-bishop_proto'/>
+<use id='rook-n19' class='north-stone-icon_copied' xlink:href='#north-rook_proto'/>
+<use id='jack-n19' class='north-stone-icon_copied' xlink:href='#north-jack_proto'/>
+<use id='ace-n19' class='north-stone-icon_copied' xlink:href='#north-ace_proto'/>
+<use id='queen-n19' class='north-stone-icon_copied' xlink:href='#north-queen_proto'/>
+<use id='king-n19' class='north-stone-icon_copied' xlink:href='#north-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='south-token_base south-token_in-play' id='token-s20'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-s20' class='south-stone-icon_copied' xlink:href='#south-pawn_proto'/>
+<use id='knight-s20' class='south-stone-icon_copied' xlink:href='#south-knight_proto'/>
+<use id='bishop-s20' class='south-stone-icon_copied' xlink:href='#south-bishop_proto'/>
+<use id='rook-s20' class='south-stone-icon_copied' xlink:href='#south-rook_proto'/>
+<use id='jack-s20' class='south-stone-icon_copied' xlink:href='#south-jack_proto'/>
+<use id='ace-s20' class='south-stone-icon_copied' xlink:href='#south-ace_proto'/>
+<use id='queen-s20' class='south-stone-icon_copied' xlink:href='#south-queen_proto'/>
+<use id='king-s20' class='south-stone-icon_copied' xlink:href='#south-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='north-token_base north-token_in-play' id='token-n20'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-n20' class='north-stone-icon_copied' xlink:href='#north-pawn_proto'/>
+<use id='knight-n20' class='north-stone-icon_copied' xlink:href='#north-knight_proto'/>
+<use id='bishop-n20' class='north-stone-icon_copied' xlink:href='#north-bishop_proto'/>
+<use id='rook-n20' class='north-stone-icon_copied' xlink:href='#north-rook_proto'/>
+<use id='jack-n20' class='north-stone-icon_copied' xlink:href='#north-jack_proto'/>
+<use id='ace-n20' class='north-stone-icon_copied' xlink:href='#north-ace_proto'/>
+<use id='queen-n20' class='north-stone-icon_copied' xlink:href='#north-queen_proto'/>
+<use id='king-n20' class='north-stone-icon_copied' xlink:href='#north-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='south-token_base south-token_in-play' id='token-s21'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-s21' class='south-stone-icon_copied' xlink:href='#south-pawn_proto'/>
+<use id='knight-s21' class='south-stone-icon_copied' xlink:href='#south-knight_proto'/>
+<use id='bishop-s21' class='south-stone-icon_copied' xlink:href='#south-bishop_proto'/>
+<use id='rook-s21' class='south-stone-icon_copied' xlink:href='#south-rook_proto'/>
+<use id='jack-s21' class='south-stone-icon_copied' xlink:href='#south-jack_proto'/>
+<use id='ace-s21' class='south-stone-icon_copied' xlink:href='#south-ace_proto'/>
+<use id='queen-s21' class='south-stone-icon_copied' xlink:href='#south-queen_proto'/>
+<use id='king-s21' class='south-stone-icon_copied' xlink:href='#south-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='north-token_base north-token_in-play' id='token-n21'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-n21' class='north-stone-icon_copied' xlink:href='#north-pawn_proto'/>
+<use id='knight-n21' class='north-stone-icon_copied' xlink:href='#north-knight_proto'/>
+<use id='bishop-n21' class='north-stone-icon_copied' xlink:href='#north-bishop_proto'/>
+<use id='rook-n21' class='north-stone-icon_copied' xlink:href='#north-rook_proto'/>
+<use id='jack-n21' class='north-stone-icon_copied' xlink:href='#north-jack_proto'/>
+<use id='ace-n21' class='north-stone-icon_copied' xlink:href='#north-ace_proto'/>
+<use id='queen-n21' class='north-stone-icon_copied' xlink:href='#north-queen_proto'/>
+<use id='king-n21' class='north-stone-icon_copied' xlink:href='#north-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='south-token_base south-token_in-play' id='token-s22'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-s22' class='south-stone-icon_copied' xlink:href='#south-pawn_proto'/>
+<use id='knight-s22' class='south-stone-icon_copied' xlink:href='#south-knight_proto'/>
+<use id='bishop-s22' class='south-stone-icon_copied' xlink:href='#south-bishop_proto'/>
+<use id='rook-s22' class='south-stone-icon_copied' xlink:href='#south-rook_proto'/>
+<use id='jack-s22' class='south-stone-icon_copied' xlink:href='#south-jack_proto'/>
+<use id='ace-s22' class='south-stone-icon_copied' xlink:href='#south-ace_proto'/>
+<use id='queen-s22' class='south-stone-icon_copied' xlink:href='#south-queen_proto'/>
+<use id='king-s22' class='south-stone-icon_copied' xlink:href='#south-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='north-token_base north-token_in-play' id='token-n22'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-n22' class='north-stone-icon_copied' xlink:href='#north-pawn_proto'/>
+<use id='knight-n22' class='north-stone-icon_copied' xlink:href='#north-knight_proto'/>
+<use id='bishop-n22' class='north-stone-icon_copied' xlink:href='#north-bishop_proto'/>
+<use id='rook-n22' class='north-stone-icon_copied' xlink:href='#north-rook_proto'/>
+<use id='jack-n22' class='north-stone-icon_copied' xlink:href='#north-jack_proto'/>
+<use id='ace-n22' class='north-stone-icon_copied' xlink:href='#north-ace_proto'/>
+<use id='queen-n22' class='north-stone-icon_copied' xlink:href='#north-queen_proto'/>
+<use id='king-n22' class='north-stone-icon_copied' xlink:href='#north-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='south-token_base south-token_in-play' id='token-s23'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-s23' class='south-stone-icon_copied' xlink:href='#south-pawn_proto'/>
+<use id='knight-s23' class='south-stone-icon_copied' xlink:href='#south-knight_proto'/>
+<use id='bishop-s23' class='south-stone-icon_copied' xlink:href='#south-bishop_proto'/>
+<use id='rook-s23' class='south-stone-icon_copied' xlink:href='#south-rook_proto'/>
+<use id='jack-s23' class='south-stone-icon_copied' xlink:href='#south-jack_proto'/>
+<use id='ace-s23' class='south-stone-icon_copied' xlink:href='#south-ace_proto'/>
+<use id='queen-s23' class='south-stone-icon_copied' xlink:href='#south-queen_proto'/>
+<use id='king-s23' class='south-stone-icon_copied' xlink:href='#south-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='north-token_base north-token_in-play' id='token-n23'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-n23' class='north-stone-icon_copied' xlink:href='#north-pawn_proto'/>
+<use id='knight-n23' class='north-stone-icon_copied' xlink:href='#north-knight_proto'/>
+<use id='bishop-n23' class='north-stone-icon_copied' xlink:href='#north-bishop_proto'/>
+<use id='rook-n23' class='north-stone-icon_copied' xlink:href='#north-rook_proto'/>
+<use id='jack-n23' class='north-stone-icon_copied' xlink:href='#north-jack_proto'/>
+<use id='ace-n23' class='north-stone-icon_copied' xlink:href='#north-ace_proto'/>
+<use id='queen-n23' class='north-stone-icon_copied' xlink:href='#north-queen_proto'/>
+<use id='king-n23' class='north-stone-icon_copied' xlink:href='#north-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='south-token_base south-token_in-play' id='token-s24'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-s24' class='south-stone-icon_copied' xlink:href='#south-pawn_proto'/>
+<use id='knight-s24' class='south-stone-icon_copied' xlink:href='#south-knight_proto'/>
+<use id='bishop-s24' class='south-stone-icon_copied' xlink:href='#south-bishop_proto'/>
+<use id='rook-s24' class='south-stone-icon_copied' xlink:href='#south-rook_proto'/>
+<use id='jack-s24' class='south-stone-icon_copied' xlink:href='#south-jack_proto'/>
+<use id='ace-s24' class='south-stone-icon_copied' xlink:href='#south-ace_proto'/>
+<use id='queen-s24' class='south-stone-icon_copied' xlink:href='#south-queen_proto'/>
+<use id='king-s24' class='south-stone-icon_copied' xlink:href='#south-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='north-token_base north-token_in-play' id='token-n24'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-n24' class='north-stone-icon_copied' xlink:href='#north-pawn_proto'/>
+<use id='knight-n24' class='north-stone-icon_copied' xlink:href='#north-knight_proto'/>
+<use id='bishop-n24' class='north-stone-icon_copied' xlink:href='#north-bishop_proto'/>
+<use id='rook-n24' class='north-stone-icon_copied' xlink:href='#north-rook_proto'/>
+<use id='jack-n24' class='north-stone-icon_copied' xlink:href='#north-jack_proto'/>
+<use id='ace-n24' class='north-stone-icon_copied' xlink:href='#north-ace_proto'/>
+<use id='queen-n24' class='north-stone-icon_copied' xlink:href='#north-queen_proto'/>
+<use id='king-n24' class='north-stone-icon_copied' xlink:href='#north-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='south-token_base south-token_in-play' id='token-s25'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-s25' class='south-stone-icon_copied' xlink:href='#south-pawn_proto'/>
+<use id='knight-s25' class='south-stone-icon_copied' xlink:href='#south-knight_proto'/>
+<use id='bishop-s25' class='south-stone-icon_copied' xlink:href='#south-bishop_proto'/>
+<use id='rook-s25' class='south-stone-icon_copied' xlink:href='#south-rook_proto'/>
+<use id='jack-s25' class='south-stone-icon_copied' xlink:href='#south-jack_proto'/>
+<use id='ace-s25' class='south-stone-icon_copied' xlink:href='#south-ace_proto'/>
+<use id='queen-s25' class='south-stone-icon_copied' xlink:href='#south-queen_proto'/>
+<use id='king-s25' class='south-stone-icon_copied' xlink:href='#south-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='north-token_base north-token_in-play' id='token-n25'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-n25' class='north-stone-icon_copied' xlink:href='#north-pawn_proto'/>
+<use id='knight-n25' class='north-stone-icon_copied' xlink:href='#north-knight_proto'/>
+<use id='bishop-n25' class='north-stone-icon_copied' xlink:href='#north-bishop_proto'/>
+<use id='rook-n25' class='north-stone-icon_copied' xlink:href='#north-rook_proto'/>
+<use id='jack-n25' class='north-stone-icon_copied' xlink:href='#north-jack_proto'/>
+<use id='ace-n25' class='north-stone-icon_copied' xlink:href='#north-ace_proto'/>
+<use id='queen-n25' class='north-stone-icon_copied' xlink:href='#north-queen_proto'/>
+<use id='king-n25' class='north-stone-icon_copied' xlink:href='#north-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='south-token_base south-token_in-play' id='token-s26'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-s26' class='south-stone-icon_copied' xlink:href='#south-pawn_proto'/>
+<use id='knight-s26' class='south-stone-icon_copied' xlink:href='#south-knight_proto'/>
+<use id='bishop-s26' class='south-stone-icon_copied' xlink:href='#south-bishop_proto'/>
+<use id='rook-s26' class='south-stone-icon_copied' xlink:href='#south-rook_proto'/>
+<use id='jack-s26' class='south-stone-icon_copied' xlink:href='#south-jack_proto'/>
+<use id='ace-s26' class='south-stone-icon_copied' xlink:href='#south-ace_proto'/>
+<use id='queen-s26' class='south-stone-icon_copied' xlink:href='#south-queen_proto'/>
+<use id='king-s26' class='south-stone-icon_copied' xlink:href='#south-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='north-token_base north-token_in-play' id='token-n26'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-n26' class='north-stone-icon_copied' xlink:href='#north-pawn_proto'/>
+<use id='knight-n26' class='north-stone-icon_copied' xlink:href='#north-knight_proto'/>
+<use id='bishop-n26' class='north-stone-icon_copied' xlink:href='#north-bishop_proto'/>
+<use id='rook-n26' class='north-stone-icon_copied' xlink:href='#north-rook_proto'/>
+<use id='jack-n26' class='north-stone-icon_copied' xlink:href='#north-jack_proto'/>
+<use id='ace-n26' class='north-stone-icon_copied' xlink:href='#north-ace_proto'/>
+<use id='queen-n26' class='north-stone-icon_copied' xlink:href='#north-queen_proto'/>
+<use id='king-n26' class='north-stone-icon_copied' xlink:href='#north-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='south-token_base south-token_in-play' id='token-s27'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-s27' class='south-stone-icon_copied' xlink:href='#south-pawn_proto'/>
+<use id='knight-s27' class='south-stone-icon_copied' xlink:href='#south-knight_proto'/>
+<use id='bishop-s27' class='south-stone-icon_copied' xlink:href='#south-bishop_proto'/>
+<use id='rook-s27' class='south-stone-icon_copied' xlink:href='#south-rook_proto'/>
+<use id='jack-s27' class='south-stone-icon_copied' xlink:href='#south-jack_proto'/>
+<use id='ace-s27' class='south-stone-icon_copied' xlink:href='#south-ace_proto'/>
+<use id='queen-s27' class='south-stone-icon_copied' xlink:href='#south-queen_proto'/>
+<use id='king-s27' class='south-stone-icon_copied' xlink:href='#south-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='north-token_base north-token_in-play' id='token-n27'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-n27' class='north-stone-icon_copied' xlink:href='#north-pawn_proto'/>
+<use id='knight-n27' class='north-stone-icon_copied' xlink:href='#north-knight_proto'/>
+<use id='bishop-n27' class='north-stone-icon_copied' xlink:href='#north-bishop_proto'/>
+<use id='rook-n27' class='north-stone-icon_copied' xlink:href='#north-rook_proto'/>
+<use id='jack-n27' class='north-stone-icon_copied' xlink:href='#north-jack_proto'/>
+<use id='ace-n27' class='north-stone-icon_copied' xlink:href='#north-ace_proto'/>
+<use id='queen-n27' class='north-stone-icon_copied' xlink:href='#north-queen_proto'/>
+<use id='king-n27' class='north-stone-icon_copied' xlink:href='#north-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='south-token_base south-token_in-play' id='token-s28'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-s28' class='south-stone-icon_copied' xlink:href='#south-pawn_proto'/>
+<use id='knight-s28' class='south-stone-icon_copied' xlink:href='#south-knight_proto'/>
+<use id='bishop-s28' class='south-stone-icon_copied' xlink:href='#south-bishop_proto'/>
+<use id='rook-s28' class='south-stone-icon_copied' xlink:href='#south-rook_proto'/>
+<use id='jack-s28' class='south-stone-icon_copied' xlink:href='#south-jack_proto'/>
+<use id='ace-s28' class='south-stone-icon_copied' xlink:href='#south-ace_proto'/>
+<use id='queen-s28' class='south-stone-icon_copied' xlink:href='#south-queen_proto'/>
+<use id='king-s28' class='south-stone-icon_copied' xlink:href='#south-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='north-token_base north-token_in-play' id='token-n28'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-n28' class='north-stone-icon_copied' xlink:href='#north-pawn_proto'/>
+<use id='knight-n28' class='north-stone-icon_copied' xlink:href='#north-knight_proto'/>
+<use id='bishop-n28' class='north-stone-icon_copied' xlink:href='#north-bishop_proto'/>
+<use id='rook-n28' class='north-stone-icon_copied' xlink:href='#north-rook_proto'/>
+<use id='jack-n28' class='north-stone-icon_copied' xlink:href='#north-jack_proto'/>
+<use id='ace-n28' class='north-stone-icon_copied' xlink:href='#north-ace_proto'/>
+<use id='queen-n28' class='north-stone-icon_copied' xlink:href='#north-queen_proto'/>
+<use id='king-n28' class='north-stone-icon_copied' xlink:href='#north-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='south-token_base south-token_in-play' id='token-s29'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-s29' class='south-stone-icon_copied' xlink:href='#south-pawn_proto'/>
+<use id='knight-s29' class='south-stone-icon_copied' xlink:href='#south-knight_proto'/>
+<use id='bishop-s29' class='south-stone-icon_copied' xlink:href='#south-bishop_proto'/>
+<use id='rook-s29' class='south-stone-icon_copied' xlink:href='#south-rook_proto'/>
+<use id='jack-s29' class='south-stone-icon_copied' xlink:href='#south-jack_proto'/>
+<use id='ace-s29' class='south-stone-icon_copied' xlink:href='#south-ace_proto'/>
+<use id='queen-s29' class='south-stone-icon_copied' xlink:href='#south-queen_proto'/>
+<use id='king-s29' class='south-stone-icon_copied' xlink:href='#south-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='north-token_base north-token_in-play' id='token-n29'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-n29' class='north-stone-icon_copied' xlink:href='#north-pawn_proto'/>
+<use id='knight-n29' class='north-stone-icon_copied' xlink:href='#north-knight_proto'/>
+<use id='bishop-n29' class='north-stone-icon_copied' xlink:href='#north-bishop_proto'/>
+<use id='rook-n29' class='north-stone-icon_copied' xlink:href='#north-rook_proto'/>
+<use id='jack-n29' class='north-stone-icon_copied' xlink:href='#north-jack_proto'/>
+<use id='ace-n29' class='north-stone-icon_copied' xlink:href='#north-ace_proto'/>
+<use id='queen-n29' class='north-stone-icon_copied' xlink:href='#north-queen_proto'/>
+<use id='king-n29' class='north-stone-icon_copied' xlink:href='#north-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='south-token_base south-token_in-play' id='token-s30'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-s30' class='south-stone-icon_copied' xlink:href='#south-pawn_proto'/>
+<use id='knight-s30' class='south-stone-icon_copied' xlink:href='#south-knight_proto'/>
+<use id='bishop-s30' class='south-stone-icon_copied' xlink:href='#south-bishop_proto'/>
+<use id='rook-s30' class='south-stone-icon_copied' xlink:href='#south-rook_proto'/>
+<use id='jack-s30' class='south-stone-icon_copied' xlink:href='#south-jack_proto'/>
+<use id='ace-s30' class='south-stone-icon_copied' xlink:href='#south-ace_proto'/>
+<use id='queen-s30' class='south-stone-icon_copied' xlink:href='#south-queen_proto'/>
+<use id='king-s30' class='south-stone-icon_copied' xlink:href='#south-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+<a class='north-token_base north-token_in-play' id='token-n30'>
+ <circle cx='0' cy='0' r='13' />
+  <g transform="translate(-15, -15) scale(0.6, 0.6)">
+  <!-- stone icon representations -->
+  
+<use id='pawn-n30' class='north-stone-icon_copied' xlink:href='#north-pawn_proto'/>
+<use id='knight-n30' class='north-stone-icon_copied' xlink:href='#north-knight_proto'/>
+<use id='bishop-n30' class='north-stone-icon_copied' xlink:href='#north-bishop_proto'/>
+<use id='rook-n30' class='north-stone-icon_copied' xlink:href='#north-rook_proto'/>
+<use id='jack-n30' class='north-stone-icon_copied' xlink:href='#north-jack_proto'/>
+<use id='ace-n30' class='north-stone-icon_copied' xlink:href='#north-ace_proto'/>
+<use id='queen-n30' class='north-stone-icon_copied' xlink:href='#north-queen_proto'/>
+<use id='king-n30' class='north-stone-icon_copied' xlink:href='#north-king_proto'/>
+  <!-- end stone icon representations -->
+  </g>
+</a>
+
+
+</g> <!-- end tokens -->
+
+<!-- chess-icons -->
+<defs> 
+
+
+<!-- south pawn -->
+
+ <!-- end south pawn -->
+
+<!-- north pawn -->
+
+ <!-- end north pawn -->
+
+<!-- south knight -->
+
+ <!-- end south knight -->
+
+<!-- north knight -->
+
+ <!-- end north knight -->
+
+<!-- south bishop -->
+
+ <!-- end south bishop -->
+
+<!-- north bishop -->
+
+ <!-- end north bishop -->
+
+<!-- south rook -->
+
+ <!-- end south rook -->
+
+<!-- north rook -->
+
+ <!-- end north rook -->
+
+<!-- south jack -->
+
+ <!-- end south jack -->
+
+<!-- north jack -->
+
+ <!-- end north jack -->
+
+<!-- south ace -->
+
+ <!-- end south ace -->
+
+<!-- north ace -->
+
+ <!-- end north ace -->
+
+<!-- south queen -->
+
+ <!-- end south queen -->
+
+<!-- north queen -->
+
+ <!-- end north queen -->
+
+<!-- south king -->
+
+ <!-- end south king -->
+
+<!-- north king -->
+
+ <!-- end north king -->
+
+
+</defs> <!-- end chess icons -->
+
+<!-- text indicators -->
+<g> 
+
+
+<g class="hidden-text-indicator" id="txt-s1">
+ <text class="text-indicator" x="-4" y="5">1</text>
+</g>
+<g class="hidden-text-indicator" id="txt-n1">
+ <text class="text-indicator" x="-4" y="5">1</text>
+</g>
+                           
+<g class="hidden-text-indicator" id="txt-s2">
+ <text class="text-indicator" x="-4" y="5">2</text>
+</g>
+<g class="hidden-text-indicator" id="txt-n2">
+ <text class="text-indicator" x="-4" y="5">2</text>
+</g>
+                           
+<g class="hidden-text-indicator" id="txt-s3">
+ <text class="text-indicator" x="-4" y="5">3</text>
+</g>
+<g class="hidden-text-indicator" id="txt-n3">
+ <text class="text-indicator" x="-4" y="5">3</text>
+</g>
+                           
+<g class="hidden-text-indicator" id="txt-s4">
+ <text class="text-indicator" x="-4" y="5">4</text>
+</g>
+<g class="hidden-text-indicator" id="txt-n4">
+ <text class="text-indicator" x="-4" y="5">4</text>
+</g>
+                           
+<g class="hidden-text-indicator" id="txt-s5">
+ <text class="text-indicator" x="-4" y="5">5</text>
+</g>
+<g class="hidden-text-indicator" id="txt-n5">
+ <text class="text-indicator" x="-4" y="5">5</text>
+</g>
+                           
+<g class="hidden-text-indicator" id="txt-s6">
+ <text class="text-indicator" x="-4" y="5">6</text>
+</g>
+<g class="hidden-text-indicator" id="txt-n6">
+ <text class="text-indicator" x="-4" y="5">6</text>
+</g>
+                           
+<g class="hidden-text-indicator" id="txt-s7">
+ <text class="text-indicator" x="-4" y="5">7</text>
+</g>
+<g class="hidden-text-indicator" id="txt-n7">
+ <text class="text-indicator" x="-4" y="5">7</text>
+</g>
+                           
+<g class="hidden-text-indicator" id="txt-s8">
+ <text class="text-indicator" x="-4" y="5">8</text>
+</g>
+<g class="hidden-text-indicator" id="txt-n8">
+ <text class="text-indicator" x="-4" y="5">8</text>
+</g>
+                           
+<g class="hidden-text-indicator" id="txt-s9">
+ <text class="text-indicator" x="-4" y="5">9</text>
+</g>
+<g class="hidden-text-indicator" id="txt-n9">
+ <text class="text-indicator" x="-4" y="5">9</text>
+</g>
+                           
+<g class="hidden-text-indicator" id="txt-s10">
+ <text class="text-indicator" x="-7" y="5">10</text>
+</g>
+<g class="hidden-text-indicator" id="txt-n10">
+ <text class="text-indicator" x="-7" y="5">10</text>
+</g>
+                           
+<g class="hidden-text-indicator" id="txt-s11">
+ <text class="text-indicator" x="-7" y="5">11</text>
+</g>
+<g class="hidden-text-indicator" id="txt-n11">
+ <text class="text-indicator" x="-7" y="5">11</text>
+</g>
+                           
+<g class="hidden-text-indicator" id="txt-s12">
+ <text class="text-indicator" x="-7" y="5">12</text>
+</g>
+<g class="hidden-text-indicator" id="txt-n12">
+ <text class="text-indicator" x="-7" y="5">12</text>
+</g>
+                           
+<g class="hidden-text-indicator" id="txt-s13">
+ <text class="text-indicator" x="-7" y="5">13</text>
+</g>
+<g class="hidden-text-indicator" id="txt-n13">
+ <text class="text-indicator" x="-7" y="5">13</text>
+</g>
+                           
+<g class="hidden-text-indicator" id="txt-s14">
+ <text class="text-indicator" x="-7" y="5">14</text>
+</g>
+<g class="hidden-text-indicator" id="txt-n14">
+ <text class="text-indicator" x="-7" y="5">14</text>
+</g>
+                           
+<g class="hidden-text-indicator" id="txt-s15">
+ <text class="text-indicator" x="-7" y="5">15</text>
+</g>
+<g class="hidden-text-indicator" id="txt-n15">
+ <text class="text-indicator" x="-7" y="5">15</text>
+</g>
+                           
+<g class="hidden-text-indicator" id="txt-s16">
+ <text class="text-indicator" x="-7" y="5">16</text>
+</g>
+<g class="hidden-text-indicator" id="txt-n16">
+ <text class="text-indicator" x="-7" y="5">16</text>
+</g>
+                           
+<g class="hidden-text-indicator" id="txt-s17">
+ <text class="text-indicator" x="-7" y="5">17</text>
+</g>
+<g class="hidden-text-indicator" id="txt-n17">
+ <text class="text-indicator" x="-7" y="5">17</text>
+</g>
+                           
+<g class="hidden-text-indicator" id="txt-s18">
+ <text class="text-indicator" x="-7" y="5">18</text>
+</g>
+<g class="hidden-text-indicator" id="txt-n18">
+ <text class="text-indicator" x="-7" y="5">18</text>
+</g>
+                           
+<g class="hidden-text-indicator" id="txt-s19">
+ <text class="text-indicator" x="-7" y="5">19</text>
+</g>
+<g class="hidden-text-indicator" id="txt-n19">
+ <text class="text-indicator" x="-7" y="5">19</text>
+</g>
+                           
+<g class="hidden-text-indicator" id="txt-s20">
+ <text class="text-indicator" x="-7" y="5">20</text>
+</g>
+<g class="hidden-text-indicator" id="txt-n20">
+ <text class="text-indicator" x="-7" y="5">20</text>
+</g>
+                           
+<g class="hidden-text-indicator" id="txt-s21">
+ <text class="text-indicator" x="-7" y="5">21</text>
+</g>
+<g class="hidden-text-indicator" id="txt-n21">
+ <text class="text-indicator" x="-7" y="5">21</text>
+</g>
+                           
+<g class="hidden-text-indicator" id="txt-s22">
+ <text class="text-indicator" x="-7" y="5">22</text>
+</g>
+<g class="hidden-text-indicator" id="txt-n22">
+ <text class="text-indicator" x="-7" y="5">22</text>
+</g>
+                           
+<g class="hidden-text-indicator" id="txt-s23">
+ <text class="text-indicator" x="-7" y="5">23</text>
+</g>
+<g class="hidden-text-indicator" id="txt-n23">
+ <text class="text-indicator" x="-7" y="5">23</text>
+</g>
+                           
+<g class="hidden-text-indicator" id="txt-s24">
+ <text class="text-indicator" x="-7" y="5">24</text>
+</g>
+<g class="hidden-text-indicator" id="txt-n24">
+ <text class="text-indicator" x="-7" y="5">24</text>
+</g>
+                           
+<g class="hidden-text-indicator" id="txt-s25">
+ <text class="text-indicator" x="-7" y="5">25</text>
+</g>
+<g class="hidden-text-indicator" id="txt-n25">
+ <text class="text-indicator" x="-7" y="5">25</text>
+</g>
+                           
+<g class="hidden-text-indicator" id="txt-s26">
+ <text class="text-indicator" x="-7" y="5">26</text>
+</g>
+<g class="hidden-text-indicator" id="txt-n26">
+ <text class="text-indicator" x="-7" y="5">26</text>
+</g>
+                           
+<g class="hidden-text-indicator" id="txt-s27">
+ <text class="text-indicator" x="-7" y="5">27</text>
+</g>
+<g class="hidden-text-indicator" id="txt-n27">
+ <text class="text-indicator" x="-7" y="5">27</text>
+</g>
+                           
+<g class="hidden-text-indicator" id="txt-s28">
+ <text class="text-indicator" x="-7" y="5">28</text>
+</g>
+<g class="hidden-text-indicator" id="txt-n28">
+ <text class="text-indicator" x="-7" y="5">28</text>
+</g>
+                           
+<g class="hidden-text-indicator" id="txt-s29">
+ <text class="text-indicator" x="-7" y="5">29</text>
+</g>
+<g class="hidden-text-indicator" id="txt-n29">
+ <text class="text-indicator" x="-7" y="5">29</text>
+</g>
+                           
+<g class="hidden-text-indicator" id="txt-s30">
+ <text class="text-indicator" x="-7" y="5">30</text>
+</g>
+<g class="hidden-text-indicator" id="txt-n30">
+ <text class="text-indicator" x="-7" y="5">30</text>
+</g>
+                           
+
+</g> <!-- text indicators -->
+
+
+<!-- move indicators -->
+
+ 
+<a class='move-indicator' id='mi1'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi2'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi3'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi4'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi5'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi6'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi7'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi8'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi9'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi10'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi11'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi12'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi13'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi14'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi15'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi16'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi17'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi18'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi19'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi20'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi21'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi22'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi23'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi24'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi25'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi26'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi27'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi28'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi29'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi30'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi31'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi32'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi33'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi34'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi35'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi36'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi37'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi38'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi39'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi40'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi41'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi42'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi43'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi44'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi45'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi46'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi47'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi48'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi49'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi50'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi51'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi52'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi53'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi54'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi55'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi56'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi57'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi58'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi59'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='move-indicator' id='mi60'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='capture-move-indicator' id='cmi1'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='capture-move-indicator' id='cmi2'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='capture-move-indicator' id='cmi3'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='capture-move-indicator' id='cmi4'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='capture-move-indicator' id='cmi5'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='capture-move-indicator' id='cmi6'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='capture-move-indicator' id='cmi7'>
+ <circle cx='0' cy='0' r='12' /></a>
+<a class='capture-move-indicator' id='cmi8'>
+ <circle cx='0' cy='0' r='12' /></a>
+
+<!-- end move indicators -->
+
+
+</svg>
+
+
+
