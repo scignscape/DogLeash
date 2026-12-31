@@ -25,14 +25,21 @@ class Game_Position
 {
 public:
 
- flags_(1)
-  bool is_non_slot:1;
-  bool is_south_capture:1;
-  bool is_north_capture:1;
+ flags_(2)
+  bool is_beyond_perimeter:1;
+  bool is_far_corner:1;
+  bool is_light_hole:1;
+  bool is_dark_hole:1;
+//  bool is_south_capture:1;
+//  bool is_north_capture:1;
   bool sw:1;
   bool se:1;
   bool nw:1;
   bool ne:1;
+
+    bool is_south_capture:1;
+    bool is_north_capture:1;
+
  _flags
 
 

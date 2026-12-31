@@ -129,14 +129,16 @@
 .north-token_base:hover { fill:rgb(130,130,250) } 
 .south-token_base:hover  { fill:rgb(250,130,130) } 
 
+
+
         .dark-square {
  stroke-width:0; opacity:0.3;
  fill:#Ac9147;            
         }
 
         .dark-square:hover {
- stroke-width:0;
- fill:rgb(30%,41%,20%);            
+ stroke-width:0; 
+            fill:#ECE1EC;
         }
 
         .light-square {
@@ -149,10 +151,42 @@ fill: rgb(230,234,228)
  fill:rgb(50%,41%,40%);   
         }
 
-        .dark-square:hover {
- stroke-width:0; 
-            fill:#EcE1EC;
+        .beyond-perimeter {
+ stroke-width:0;
+ fill:rgb(23%,24%,30%);            
         }
+
+        .beyond-perimeter:hover {
+ stroke-width:0;
+ fill:rgb(30%,41%,20%);            
+        }
+
+
+        .far-corner {
+ stroke-width:0;
+ fill:rgb(40%,41%,40%);            
+        }
+
+        .dark-hole {
+ stroke-width:0;
+ fill:rgb(80%,81%,82%);            
+        }
+
+        .dark-hole:hover {
+ stroke-width:0;
+ fill:rgb(13%,14%,20%);            
+        }
+
+        .light-hole {
+ stroke-width:0;
+ fill:rgb(130%,41%,20%);            
+        }
+
+        .light-hole:hover {
+ stroke-width:0;
+ fill:rgb(123%,124%,130%);            
+        }
+
 
  .slot-border {stroke-width: 1; stroke: rgb(40,11,50); stroke-dasharray: 3,3}
 
@@ -222,6 +256,13 @@ opacity:0.8;}
 
  .north-interactive-text { fill:grey; font: bold 17px serif; }
  .north-interactive-text:hover { filter:url(#text-bkg);  fill:red; }
+
+
+ .south-stone-icon_copied, .north-stone-icon_copied, .joint-stone-icon_copied {
+   display: none; pointer-events: none;
+ }
+ 
+
 
     ]]></style>
 

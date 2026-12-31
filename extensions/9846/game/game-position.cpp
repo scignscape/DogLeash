@@ -48,22 +48,22 @@ void Game_Position::init(u1 row, u1 column)
  case Board_Quadrant::SW:
   ring_ = 8 - qMin(row, column);
   ring_vertical = column < row;
-  delta = ring_vertical? row: column;
+  delta = ring_vertical? row - column: column - row;
   break;
  case Board_Quadrant::SE:
   ring_ = 8 - qMin(row, (u1) (15 - column));
   ring_vertical = (15 - column) < row;
-  delta = ring_vertical? row: 15 - column;
+  delta = ring_vertical? row + column - 15: 15 - column - row;
   break;
  case Board_Quadrant::NW:
   ring_ = 8 - qMin((u1) (15 - row), column);
   ring_vertical = column < (15 - row);
-  delta = ring_vertical? 15 - row: column;
+  delta = ring_vertical? 15 - row - column: row + column - 15;
   break;
  case Board_Quadrant::NE:
   ring_ = 8 - qMin(15 - row, 15 - column);
   ring_vertical = (15 - column) < (15 - row);
-  delta = ring_vertical? 15 - row: 15 - column;
+  delta = ring_vertical? column - row: row - column;
   break;
 
 
@@ -74,6 +74,16 @@ void Game_Position::init(u1 row, u1 column)
  QString letter;
 
  spin_ = ring_vertical? -delta : delta;
+
+ if(ring_ == 8 && spin_ != -7)
+ {
+  flags.is_beyond_perimeter = true;
+  if(spin_ == 0)
+    flags.is_far_corner = true;
+ }
+
+ if(ring_ == 1 && board_quadrant_ != Board_Quadrant::NE)
+   flags.is_dark_hole = !(flags.is_light_hole = board_quadrant_ == Board_Quadrant::SW);
 
  static QString Letters = "ABCDEFG";
  static QString letters = "abcdefgh";

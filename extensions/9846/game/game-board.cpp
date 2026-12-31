@@ -66,7 +66,7 @@ Game_Board::Game_Board(Game_Driver* driver)
   Game_Position* gp = &slot_positions_[r * 16 + c];
   gp->init(r, c);
 
-  //qDebug() << gp->short_debug_string();
+//  qDebug() << gp->short_debug_string();
 
   //void* pv = slot_positions_.fetch_raw(r, c);
   //Game_Position* gp = new (pv) Game_Position(r + 1, c + 1);
@@ -126,12 +126,14 @@ void Game_Board::to_svg(QString in_folder, QString out_file)
  //auto icons = [&icons_text, in_folder, &north_copier, &south_copier, this]()
  auto icon_copies = [&gp, this](QString& result)
  {
+  QString xy = "x='%1' y='%2' "_qt.arg(gp->svg_x()).arg(gp->svg_y());
+
   for(QString icon : icon_kinds)
   {
    if(icon.startsWith("south"))
    {
     result +=
-      "\n<use id='%1-%2/%3' class='south-stone-icon_copied' "_qt.arg(icon).arg(gp->label_code()).arg(gp->ring_code());
+      "\n<use id='%1-%2/%3' %4 class='south-stone-icon_copied' "_qt.arg(icon).arg(gp->label_code()).arg(gp->ring_code()).arg(xy);
     result += "xlink:href='#%2_proto'/>"_qt.arg(icon);
 //    driver_->register_south_stone_icon(file, icon);
 //    text.replace("%ID%", "south-"_qt + icon + "_proto");
@@ -141,7 +143,7 @@ void Game_Board::to_svg(QString in_folder, QString out_file)
    else if(icon.startsWith("north"))
    {
     result +=
-      "\n<use id='%1-%2/%3' class='north-stone-icon_copied' "_qt.arg(icon).arg(gp->label_code()).arg(gp->ring_code());
+      "\n<use id='%1-%2/%3' %4 class='north-stone-icon_copied' "_qt.arg(icon).arg(gp->label_code()).arg(gp->ring_code()).arg(xy);
     result += "xlink:href='#%1_proto'/>"_qt.arg(icon);
 //    driver_->register_north_stone_icon(file, icon);
 //    text.replace("%ID%", "north-"_qt + icon + "_proto");
@@ -151,7 +153,7 @@ void Game_Board::to_svg(QString in_folder, QString out_file)
    else
    {
     result +=
-      "\n<use id='%1-%2/%3' class='joint-stone-icon_copied' "_qt.arg(icon).arg(gp->label_code()).arg(gp->ring_code());
+      "\n<use id='%1-%2/%3' %4 class='joint-stone-icon_copied' "_qt.arg(icon).arg(gp->label_code()).arg(gp->ring_code()).arg(xy);
     result += "xlink:href='#%1_proto'/>"_qt.arg(icon);
    }
   }
@@ -169,13 +171,14 @@ void Game_Board::to_svg(QString in_folder, QString out_file)
   for(u1 r = 0; r < 16; ++r)
    for(u1 c = 0; c < 16; ++c)
    {
-    u1 r_2 = r / 2, c_2 = c / 2, rc_2 = (r_2 % 2) == (c_2 % 2);
+    u1 _r = 15 - r;
+    u1 r_2 = _r / 2, c_2 = c / 2, rc_2 = (r_2 % 2) == (c_2 % 2);
 
     s1 slot_position_x_offset = slot_position_x_offsets[c % 2];
     s1 slot_position_y_offset = slot_position_y_offsets[r % 2];
 
 
-    gp = game_positions_by_coords_[{r, c}];
+    gp = game_positions_by_coords_[{_r, c}];
 
     s2 svg_x = c * slot_width + slot_position_x_offset;
     s2 svg_y = r * slot_width + slot_position_y_offset;
@@ -186,13 +189,19 @@ void Game_Board::to_svg(QString in_folder, QString out_file)
     icon_copies(use_text);
     use_text += "\n  <!-- end icons at this position -->";
 
+    QString aclass = gp->flags.is_beyond_perimeter?
+      (gp->flags.is_far_corner? "far-corner" : "beyond-perimeter") :
+//      gp->flags.is_dark_hole? "dark-hole" :
+//      gp->flags.is_light_hole? "light-hole" :
+      square_css_classes[rc_2];
+
 //  onclick="position_clicked(event)"
     main_text += R"_(
  <a class="%1" id="%2">
   <rect x="%3" y="%4" width="%5" height="%5"/>
   %6
  </a>
- )_"_qt.arg(square_css_classes[rc_2]).arg(gp->label_code())
+ )_"_qt.arg(aclass).arg(gp->label_code())
      .arg(svg_x)
      .arg(svg_y).arg(slot_width + slot_width_offset)
      .arg(use_text);

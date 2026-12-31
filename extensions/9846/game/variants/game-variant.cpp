@@ -168,11 +168,11 @@ s2 Game_Variant::check_move_option(Game_Token* token, Game_Position* start_posit
   if(blocking_token)
     *blocking_token = os.adjacent_occupier;
 
-  if(gp->flags.is_non_slot)
-  {
-   if(os.blocks_direction(offsets))
-     result = 0;
-  }
+//  if(gp->flags.is_non_slot)
+//  {
+//   if(os.blocks_direction(offsets))
+//     result = 0;
+//  }
  }
 
  if( (result == details.total_count) && details.screen_info)
