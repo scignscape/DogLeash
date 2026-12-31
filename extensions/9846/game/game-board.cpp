@@ -112,6 +112,8 @@ void Game_Board::to_svg(QString in_folder, QString out_file)
    "south-neutral", "north-neutral",
    "joint-neutral", "bare-neutral",
    "south-capture", "north-capture",
+
+   "_light-hole", "_dark-hole"
   };
 
 // QString north_copier, south_copier;
@@ -139,8 +141,9 @@ void Game_Board::to_svg(QString in_folder, QString out_file)
 //    text.replace("%ID%", "south-"_qt + icon + "_proto");
 //    icons_text += "\n<!-- south " + icon + " -->\n" + text +
 //      "\n <!-- end south " + icon + " -->\n";
+    continue;
    }
-   else if(icon.startsWith("north"))
+   if(icon.startsWith("north"))
    {
     result +=
       "\n<use id='%1-%2/%3' %4 class='north-stone-icon_copied' "_qt.arg(icon).arg(gp->label_code()).arg(gp->ring_code()).arg(xy);
@@ -149,13 +152,22 @@ void Game_Board::to_svg(QString in_folder, QString out_file)
 //    text.replace("%ID%", "north-"_qt + icon + "_proto");
 //    icons_text += "\n<!-- north " + icon + " -->\n" + text +
 //      "\n <!-- end north " + icon + " -->\n";
+    continue;
+   }
+   QString joint_class;
+   if(icon.startsWith("_"))
+   {
+    if(!((gp->flags.is_dark_hole && icon == "_dark-hole") || (gp->flags.is_light_hole && icon == "_light-hole")))
+      continue;
+    joint_class = "hole";
    }
    else
-   {
-    result +=
-      "\n<use id='%1-%2/%3' %4 class='joint-stone-icon_copied' "_qt.arg(icon).arg(gp->label_code()).arg(gp->ring_code()).arg(xy);
-    result += "xlink:href='#%1_proto'/>"_qt.arg(icon);
-   }
+     joint_class = "joint";
+
+   result +=
+     "\n<use id='%1-%2/%3' %4 class='%5-stone-icon_copied' "_qt.arg(icon).arg(gp->label_code())
+       .arg(gp->ring_code()).arg(xy).arg(joint_class);
+   result += "xlink:href='#%1_proto'/>"_qt.arg(icon);
   }
  };
  //icons();
@@ -265,6 +277,139 @@ void Game_Board::to_svg(QString in_folder, QString out_file)
 
  icon_defs();
 
+
+ auto polygon = [&main_text](QString element_id, QString css_class, u2 x, u2 y, QVector<QPair<s2, s2>> points)
+ {
+  QVector<QString> points_str(8);
+
+  std::transform(points.begin(), points.end(), points_str.begin(), [x, y](auto pr)
+  {
+   return "%1,%2"_qt.arg(x + pr.first).arg(y + pr.second);
+  });
+
+  main_text += R"(
+<a class="%1" id="%2"><g>
+ <polygon points="%3"/>
+</g></a>)"_qt.arg(css_class).arg(element_id).arg(points_str.toList().join(" "));
+
+ };
+
+ auto init_diamond_octagon_points_vector = [](QVector<QPair<s2, s2>>& vec, s1 ortho_x,
+   s1 diag_x, s1 ortho_y = 0, s1 diag_y = 0)
+ {
+  if(diag_y == 0)
+    diag_y = diag_x;
+  if(ortho_y == 0)
+    ortho_y = ortho_x;
+
+  vec.resize(8);
+  vec[0] = {0, -ortho_y};
+  vec[2] = {ortho_x, 0};
+  vec[4] = {0, +ortho_y};
+  vec[6] = {-ortho_x, 0};
+  vec[1] = {diag_x, -diag_y};
+  vec[3] = {diag_x, diag_y};
+  vec[5] = {-diag_x, diag_y};
+  vec[7] = {-diag_x, -diag_y};
+ };
+
+
+ auto centers = [&main_text, this, polygon, init_diamond_octagon_points_vector]()
+ {
+  // //  draw centers
+  main_text += "\n\n<!-- centers -->\n\n";
+
+  static s1 visible_ortho_point = 12;
+  static s1 visible_diag_point = 5;
+
+  static s1 hidden_ortho_point = 24;
+  static s1 hidden_diag_point = 20;
+
+  static QVector<QPair<s2, s2>> visible_points;
+  if(visible_points.isEmpty())
+  {
+   init_diamond_octagon_points_vector(visible_points, visible_ortho_point, visible_diag_point);
+  }
+
+  static QVector<QPair<s2, s2>> hidden_points;
+  if(hidden_points.isEmpty())
+  {
+   init_diamond_octagon_points_vector(hidden_points, hidden_ortho_point, hidden_diag_point);
+  }
+
+  for(u2 r = 50, _r = 30; r < 850; r += 100, _r -= 4)
+  {
+   for(u2 c = 50, _c = 2; c < 850; c += 100, _c += 4)
+   {
+//?    Game_Position* gp = game_positions_by_coords_[{_r, _c}];
+
+    s1 slot_position_x_offset = slot_position_x_offsets[c % 2];
+    s1 slot_position_y_offset = slot_position_y_offsets[r % 2];
+
+    s2 svg_x = c - 25; //slot_position_x_offset;
+    s2 svg_y = r - 25; // + slot_position_y_offset;
+   //? gp->set_svg_x(svg_x); gp->set_svg_y(svg_y);
+
+
+    polygon("%1-%2_c"_qt.arg(_r).arg(_c), "visible-center-polygon", c, r, visible_points);
+//?    polygon(gp->label_code(), "hidden-center-polygon", c, r, hidden_points);
+   }
+  }
+ };
+
+ centers();
+
+
+ auto intersections = [&main_text, this, polygon, init_diamond_octagon_points_vector]()
+ {
+  // //  draw intersections
+  main_text += "\n\n<!-- intersections -->\n\n";
+
+  s1 base_x_offset = 0, base_y_offset = 0;
+  s1 area_line_offset = -1;
+
+
+  static s1 visible_ortho_point = 8;
+  static s1 visible_diag_point = 4;
+
+  static s1 hidden_ortho_point = 22;
+  static s1 hidden_diag_point = 16;
+
+  static QVector<QPair<s2, s2>> visible_points;
+  if(visible_points.isEmpty())
+  {
+   init_diamond_octagon_points_vector(visible_points, visible_ortho_point, visible_diag_point);
+  }
+
+  static QVector<QPair<s2, s2>> hidden_points;
+  if(hidden_points.isEmpty())
+  {
+   init_diamond_octagon_points_vector(hidden_points, hidden_ortho_point, hidden_diag_point);
+  }
+
+  for(u2 r = 100, _r = 28; r < 800; r += 100, _r -= 4)
+  {
+   for(u2 c = 100, _c = 4; c < 800; c += 100, _c += 4)
+   {
+    if(c == 400 && r == 400)
+      continue;
+
+    s1 x_offset = base_x_offset + area_line_offset*(c == 300 || c == 500),
+      y_offset = base_y_offset + area_line_offset*(r == 300 || r == 500);
+
+//    Game_Position* gp = game_positions_by_coords_[{_r, _c}];
+
+    s2 svg_x = c - 25; //slot_position_x_offset;
+    s2 svg_y = r - 25; // + slot_position_y_offset;
+//    gp->set_svg_x(svg_x); gp->set_svg_y(svg_y);
+
+    polygon("%1-%2_i"_qt.arg(_r).arg(_c), "visible-intersection-polygon", c + x_offset, r + y_offset, visible_points);
+//    polygon(gp->label_code(), "hidden-intersection-polygon", c + x_offset, r + y_offset, hidden_points);
+   }
+  }
+ };
+
+ intersections();
 
 #ifdef NON_SLOT_POSITIONS
  auto polygon = [&main_text](QString element_id, QString css_class, u2 x, u2 y, QVector<QPair<s2, s2>> points)
@@ -515,11 +660,12 @@ void Game_Board::to_svg(QString in_folder, QString out_file)
  {
   main_text += "\n\n<!-- gridlines -->\n\n";
   // //  draw gridlines
-  static QString gridline_css_classes [3] {"", "gridline", "area-gridline"};
+  static QString gridline_css_classes [4] {"", "gridline", "area-gridline", "center-gridline"};
 
   for(u2 r = 100; r < 800; r += 100)
   {
-   s1 offset = 1 + ((r == 300) | (r == 500));
+   s1 offset = //(r == 400)? 3 :
+                           1 + ((r == 300) | (r == 500));
 
 //   //Game_Position* gp = game_positions_by_coords_[{_r, _c}];
 //    main_text += R"(
@@ -534,7 +680,8 @@ void Game_Board::to_svg(QString in_folder, QString out_file)
 
   for(u2 c = 100; c < 800; c += 100)
   {
-   s1 offset = 1 + (c == 300 | c == 500);
+   s1 offset = //(c == 400)? 3 :
+                           1 + (c == 300 | c == 500);
 
 
 //    //Game_Position* gp = game_positions_by_coords_[{_r, _c}];
@@ -547,6 +694,34 @@ void Game_Board::to_svg(QString in_folder, QString out_file)
       board_top_offset, board_top_offset + total_board_height);
 
   }
+
+  u1 mid_width = 20;
+  u1 mid_height = 20;
+
+  h_line(gridline_css_classes[3], board_left_offset + total_board_width / 2 - mid_width,
+    board_left_offset + total_board_width / 2 + mid_width, 400);
+
+  v_line(gridline_css_classes[3], 400, board_top_offset + total_board_height / 2 - mid_height,
+    board_top_offset + total_board_height / 2 + mid_height);
+
+
+  u1 edge_width = 40;
+  u1 edge_height = 40;
+  u1 edge_hoffset = 20;
+  u1 edge_voffset = 20;
+
+  h_line(gridline_css_classes[3], board_left_offset + edge_hoffset,
+    board_left_offset + edge_hoffset + edge_width, 400);
+
+  h_line(gridline_css_classes[3], board_left_offset + total_board_width - edge_width - edge_hoffset,
+    board_left_offset + total_board_width - edge_hoffset, 400);
+
+  v_line(gridline_css_classes[3], 400, board_top_offset + edge_voffset,
+    board_top_offset + edge_height + edge_voffset);
+
+  v_line(gridline_css_classes[3], 400, board_top_offset + total_board_height - edge_height - edge_voffset,
+    board_top_offset + total_board_height - edge_voffset);
+
  };
   // for(u1 r = 1, _r = 1; r <= 16; ++r, _r += 2)
   //  for(u1 c = 0, _c = 1; c < 16; ++c, _c += 2)

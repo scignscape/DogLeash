@@ -36,6 +36,19 @@
       </linearGradient>
 
 
+     <linearGradient id="dark-hole-gradient" gradientTransform="rotate(299)">
+       <stop offset="0%" stop-color="rgb(17, 229, 253)" />
+       <stop offset="35%" stop-color="rgb(20, 80, 22)" />
+       <stop offset="100%" stop-color="rgb(20, 80, 122)" />
+      </linearGradient>
+
+     <linearGradient id="light-hole-gradient" gradientTransform="rotate(30)">
+       <stop offset="0%" stop-color="rgb(17, 22, 53)" />
+       <stop offset="35%" stop-color="rgb(20, 80, 22)" />
+       <stop offset="100%" stop-color="rgb(20, 80, 122)" />
+      </linearGradient>
+
+
      <linearGradient id="move-indicator-gradient" gradientTransform="rotate(299)">
        <stop offset="0%" stop-color="rgb(253, 229, 227)" />
        <stop offset="35%" stop-color="yellow" />
@@ -192,6 +205,7 @@ fill: rgb(230,234,228)
 
  .gridline {stroke-width: 1; stroke: rgb(80,191,210)}
  .area-gridline {stroke-width: 3; stroke: rgb(80,191,210)}
+ .center-gridline {stroke-width: 3; stroke: rgb(191,80,110)}
 
  .visible-center-polygon { stroke-width: 1; stroke: rgb(8,191,90);fill:none; }
 
@@ -220,6 +234,14 @@ opacity:0.8;}
 opacity:0.8;}
 
 :root {
+
+ --dark-hole-fill-opacity: 1; 
+ --dark-hole-fill: url(#dark-hole-gradient); 
+ --dark-hole-opacity: 0.9;
+ 
+ --light-hole-fill-opacity: 1; 
+ --light-hole-fill: url(#light-hole-gradient); 
+ --light-hole-opacity: 0.9;
 
  --chess-icons-fill-opacity: 1; 
  --chess-icons-opacity: 0.9;
@@ -559,6 +581,26 @@ stroke-miterlimit:4; stroke-dasharray:none stroke-opacity:var(--chess-icons-opac
 
 <!-- end icon def -->
 
+<!-- icon def: _light-hole --> 
+ <g  id="_light-hole_proto" style="fill:var(--light-hole-fill);fill-opacity:var(--light-hole-fill-opacity);stroke:var(--light-hole-fill);stroke-width:1.5; stroke-linecap:round;stroke-linejoin:round">
+
+ <rect x="6" y="6" width="39" height="39"  style='opacity:var(--light-hole-opacity);'/>
+
+  </g>
+
+
+<!-- end icon def -->
+
+<!-- icon def: _dark-hole --> 
+ <g  id="_dark-hole_proto" style="fill:var(--dark-hole-fill);fill-opacity:var(--dark-hole-fill-opacity);stroke:var(--dark-hole-fill);stroke-width:1.5; stroke-linecap:round;stroke-linejoin:round">
+
+ <rect x="6" y="6" width="39" height="39"  style='opacity:var(--dark-hole-opacity);'/>
+
+  </g>
+
+
+<!-- end icon def -->
+
 
 </defs>
 
@@ -621,6 +663,350 @@ stroke-miterlimit:4; stroke-dasharray:none stroke-opacity:var(--chess-icons-opac
 
 
 
+<!-- centers -->
+
+
+<a class="visible-center-polygon" id="30-2_c"><g>
+ <polygon points="50,38 55,45 62,50 55,55 50,62 45,55 38,50 45,45"/>
+</g></a>
+<a class="visible-center-polygon" id="30-6_c"><g>
+ <polygon points="150,38 155,45 162,50 155,55 150,62 145,55 138,50 145,45"/>
+</g></a>
+<a class="visible-center-polygon" id="30-10_c"><g>
+ <polygon points="250,38 255,45 262,50 255,55 250,62 245,55 238,50 245,45"/>
+</g></a>
+<a class="visible-center-polygon" id="30-14_c"><g>
+ <polygon points="350,38 355,45 362,50 355,55 350,62 345,55 338,50 345,45"/>
+</g></a>
+<a class="visible-center-polygon" id="30-18_c"><g>
+ <polygon points="450,38 455,45 462,50 455,55 450,62 445,55 438,50 445,45"/>
+</g></a>
+<a class="visible-center-polygon" id="30-22_c"><g>
+ <polygon points="550,38 555,45 562,50 555,55 550,62 545,55 538,50 545,45"/>
+</g></a>
+<a class="visible-center-polygon" id="30-26_c"><g>
+ <polygon points="650,38 655,45 662,50 655,55 650,62 645,55 638,50 645,45"/>
+</g></a>
+<a class="visible-center-polygon" id="30-30_c"><g>
+ <polygon points="750,38 755,45 762,50 755,55 750,62 745,55 738,50 745,45"/>
+</g></a>
+<a class="visible-center-polygon" id="26-2_c"><g>
+ <polygon points="50,138 55,145 62,150 55,155 50,162 45,155 38,150 45,145"/>
+</g></a>
+<a class="visible-center-polygon" id="26-6_c"><g>
+ <polygon points="150,138 155,145 162,150 155,155 150,162 145,155 138,150 145,145"/>
+</g></a>
+<a class="visible-center-polygon" id="26-10_c"><g>
+ <polygon points="250,138 255,145 262,150 255,155 250,162 245,155 238,150 245,145"/>
+</g></a>
+<a class="visible-center-polygon" id="26-14_c"><g>
+ <polygon points="350,138 355,145 362,150 355,155 350,162 345,155 338,150 345,145"/>
+</g></a>
+<a class="visible-center-polygon" id="26-18_c"><g>
+ <polygon points="450,138 455,145 462,150 455,155 450,162 445,155 438,150 445,145"/>
+</g></a>
+<a class="visible-center-polygon" id="26-22_c"><g>
+ <polygon points="550,138 555,145 562,150 555,155 550,162 545,155 538,150 545,145"/>
+</g></a>
+<a class="visible-center-polygon" id="26-26_c"><g>
+ <polygon points="650,138 655,145 662,150 655,155 650,162 645,155 638,150 645,145"/>
+</g></a>
+<a class="visible-center-polygon" id="26-30_c"><g>
+ <polygon points="750,138 755,145 762,150 755,155 750,162 745,155 738,150 745,145"/>
+</g></a>
+<a class="visible-center-polygon" id="22-2_c"><g>
+ <polygon points="50,238 55,245 62,250 55,255 50,262 45,255 38,250 45,245"/>
+</g></a>
+<a class="visible-center-polygon" id="22-6_c"><g>
+ <polygon points="150,238 155,245 162,250 155,255 150,262 145,255 138,250 145,245"/>
+</g></a>
+<a class="visible-center-polygon" id="22-10_c"><g>
+ <polygon points="250,238 255,245 262,250 255,255 250,262 245,255 238,250 245,245"/>
+</g></a>
+<a class="visible-center-polygon" id="22-14_c"><g>
+ <polygon points="350,238 355,245 362,250 355,255 350,262 345,255 338,250 345,245"/>
+</g></a>
+<a class="visible-center-polygon" id="22-18_c"><g>
+ <polygon points="450,238 455,245 462,250 455,255 450,262 445,255 438,250 445,245"/>
+</g></a>
+<a class="visible-center-polygon" id="22-22_c"><g>
+ <polygon points="550,238 555,245 562,250 555,255 550,262 545,255 538,250 545,245"/>
+</g></a>
+<a class="visible-center-polygon" id="22-26_c"><g>
+ <polygon points="650,238 655,245 662,250 655,255 650,262 645,255 638,250 645,245"/>
+</g></a>
+<a class="visible-center-polygon" id="22-30_c"><g>
+ <polygon points="750,238 755,245 762,250 755,255 750,262 745,255 738,250 745,245"/>
+</g></a>
+<a class="visible-center-polygon" id="18-2_c"><g>
+ <polygon points="50,338 55,345 62,350 55,355 50,362 45,355 38,350 45,345"/>
+</g></a>
+<a class="visible-center-polygon" id="18-6_c"><g>
+ <polygon points="150,338 155,345 162,350 155,355 150,362 145,355 138,350 145,345"/>
+</g></a>
+<a class="visible-center-polygon" id="18-10_c"><g>
+ <polygon points="250,338 255,345 262,350 255,355 250,362 245,355 238,350 245,345"/>
+</g></a>
+<a class="visible-center-polygon" id="18-14_c"><g>
+ <polygon points="350,338 355,345 362,350 355,355 350,362 345,355 338,350 345,345"/>
+</g></a>
+<a class="visible-center-polygon" id="18-18_c"><g>
+ <polygon points="450,338 455,345 462,350 455,355 450,362 445,355 438,350 445,345"/>
+</g></a>
+<a class="visible-center-polygon" id="18-22_c"><g>
+ <polygon points="550,338 555,345 562,350 555,355 550,362 545,355 538,350 545,345"/>
+</g></a>
+<a class="visible-center-polygon" id="18-26_c"><g>
+ <polygon points="650,338 655,345 662,350 655,355 650,362 645,355 638,350 645,345"/>
+</g></a>
+<a class="visible-center-polygon" id="18-30_c"><g>
+ <polygon points="750,338 755,345 762,350 755,355 750,362 745,355 738,350 745,345"/>
+</g></a>
+<a class="visible-center-polygon" id="14-2_c"><g>
+ <polygon points="50,438 55,445 62,450 55,455 50,462 45,455 38,450 45,445"/>
+</g></a>
+<a class="visible-center-polygon" id="14-6_c"><g>
+ <polygon points="150,438 155,445 162,450 155,455 150,462 145,455 138,450 145,445"/>
+</g></a>
+<a class="visible-center-polygon" id="14-10_c"><g>
+ <polygon points="250,438 255,445 262,450 255,455 250,462 245,455 238,450 245,445"/>
+</g></a>
+<a class="visible-center-polygon" id="14-14_c"><g>
+ <polygon points="350,438 355,445 362,450 355,455 350,462 345,455 338,450 345,445"/>
+</g></a>
+<a class="visible-center-polygon" id="14-18_c"><g>
+ <polygon points="450,438 455,445 462,450 455,455 450,462 445,455 438,450 445,445"/>
+</g></a>
+<a class="visible-center-polygon" id="14-22_c"><g>
+ <polygon points="550,438 555,445 562,450 555,455 550,462 545,455 538,450 545,445"/>
+</g></a>
+<a class="visible-center-polygon" id="14-26_c"><g>
+ <polygon points="650,438 655,445 662,450 655,455 650,462 645,455 638,450 645,445"/>
+</g></a>
+<a class="visible-center-polygon" id="14-30_c"><g>
+ <polygon points="750,438 755,445 762,450 755,455 750,462 745,455 738,450 745,445"/>
+</g></a>
+<a class="visible-center-polygon" id="10-2_c"><g>
+ <polygon points="50,538 55,545 62,550 55,555 50,562 45,555 38,550 45,545"/>
+</g></a>
+<a class="visible-center-polygon" id="10-6_c"><g>
+ <polygon points="150,538 155,545 162,550 155,555 150,562 145,555 138,550 145,545"/>
+</g></a>
+<a class="visible-center-polygon" id="10-10_c"><g>
+ <polygon points="250,538 255,545 262,550 255,555 250,562 245,555 238,550 245,545"/>
+</g></a>
+<a class="visible-center-polygon" id="10-14_c"><g>
+ <polygon points="350,538 355,545 362,550 355,555 350,562 345,555 338,550 345,545"/>
+</g></a>
+<a class="visible-center-polygon" id="10-18_c"><g>
+ <polygon points="450,538 455,545 462,550 455,555 450,562 445,555 438,550 445,545"/>
+</g></a>
+<a class="visible-center-polygon" id="10-22_c"><g>
+ <polygon points="550,538 555,545 562,550 555,555 550,562 545,555 538,550 545,545"/>
+</g></a>
+<a class="visible-center-polygon" id="10-26_c"><g>
+ <polygon points="650,538 655,545 662,550 655,555 650,562 645,555 638,550 645,545"/>
+</g></a>
+<a class="visible-center-polygon" id="10-30_c"><g>
+ <polygon points="750,538 755,545 762,550 755,555 750,562 745,555 738,550 745,545"/>
+</g></a>
+<a class="visible-center-polygon" id="6-2_c"><g>
+ <polygon points="50,638 55,645 62,650 55,655 50,662 45,655 38,650 45,645"/>
+</g></a>
+<a class="visible-center-polygon" id="6-6_c"><g>
+ <polygon points="150,638 155,645 162,650 155,655 150,662 145,655 138,650 145,645"/>
+</g></a>
+<a class="visible-center-polygon" id="6-10_c"><g>
+ <polygon points="250,638 255,645 262,650 255,655 250,662 245,655 238,650 245,645"/>
+</g></a>
+<a class="visible-center-polygon" id="6-14_c"><g>
+ <polygon points="350,638 355,645 362,650 355,655 350,662 345,655 338,650 345,645"/>
+</g></a>
+<a class="visible-center-polygon" id="6-18_c"><g>
+ <polygon points="450,638 455,645 462,650 455,655 450,662 445,655 438,650 445,645"/>
+</g></a>
+<a class="visible-center-polygon" id="6-22_c"><g>
+ <polygon points="550,638 555,645 562,650 555,655 550,662 545,655 538,650 545,645"/>
+</g></a>
+<a class="visible-center-polygon" id="6-26_c"><g>
+ <polygon points="650,638 655,645 662,650 655,655 650,662 645,655 638,650 645,645"/>
+</g></a>
+<a class="visible-center-polygon" id="6-30_c"><g>
+ <polygon points="750,638 755,645 762,650 755,655 750,662 745,655 738,650 745,645"/>
+</g></a>
+<a class="visible-center-polygon" id="2-2_c"><g>
+ <polygon points="50,738 55,745 62,750 55,755 50,762 45,755 38,750 45,745"/>
+</g></a>
+<a class="visible-center-polygon" id="2-6_c"><g>
+ <polygon points="150,738 155,745 162,750 155,755 150,762 145,755 138,750 145,745"/>
+</g></a>
+<a class="visible-center-polygon" id="2-10_c"><g>
+ <polygon points="250,738 255,745 262,750 255,755 250,762 245,755 238,750 245,745"/>
+</g></a>
+<a class="visible-center-polygon" id="2-14_c"><g>
+ <polygon points="350,738 355,745 362,750 355,755 350,762 345,755 338,750 345,745"/>
+</g></a>
+<a class="visible-center-polygon" id="2-18_c"><g>
+ <polygon points="450,738 455,745 462,750 455,755 450,762 445,755 438,750 445,745"/>
+</g></a>
+<a class="visible-center-polygon" id="2-22_c"><g>
+ <polygon points="550,738 555,745 562,750 555,755 550,762 545,755 538,750 545,745"/>
+</g></a>
+<a class="visible-center-polygon" id="2-26_c"><g>
+ <polygon points="650,738 655,745 662,750 655,755 650,762 645,755 638,750 645,745"/>
+</g></a>
+<a class="visible-center-polygon" id="2-30_c"><g>
+ <polygon points="750,738 755,745 762,750 755,755 750,762 745,755 738,750 745,745"/>
+</g></a>
+
+<!-- intersections -->
+
+
+<a class="visible-intersection-polygon" id="28-4_i"><g>
+ <polygon points="100,92 104,96 108,100 104,104 100,108 96,104 92,100 96,96"/>
+</g></a>
+<a class="visible-intersection-polygon" id="28-8_i"><g>
+ <polygon points="200,92 204,96 208,100 204,104 200,108 196,104 192,100 196,96"/>
+</g></a>
+<a class="visible-intersection-polygon" id="28-12_i"><g>
+ <polygon points="299,92 303,96 307,100 303,104 299,108 295,104 291,100 295,96"/>
+</g></a>
+<a class="visible-intersection-polygon" id="28-16_i"><g>
+ <polygon points="400,92 404,96 408,100 404,104 400,108 396,104 392,100 396,96"/>
+</g></a>
+<a class="visible-intersection-polygon" id="28-20_i"><g>
+ <polygon points="499,92 503,96 507,100 503,104 499,108 495,104 491,100 495,96"/>
+</g></a>
+<a class="visible-intersection-polygon" id="28-24_i"><g>
+ <polygon points="600,92 604,96 608,100 604,104 600,108 596,104 592,100 596,96"/>
+</g></a>
+<a class="visible-intersection-polygon" id="28-28_i"><g>
+ <polygon points="700,92 704,96 708,100 704,104 700,108 696,104 692,100 696,96"/>
+</g></a>
+<a class="visible-intersection-polygon" id="24-4_i"><g>
+ <polygon points="100,192 104,196 108,200 104,204 100,208 96,204 92,200 96,196"/>
+</g></a>
+<a class="visible-intersection-polygon" id="24-8_i"><g>
+ <polygon points="200,192 204,196 208,200 204,204 200,208 196,204 192,200 196,196"/>
+</g></a>
+<a class="visible-intersection-polygon" id="24-12_i"><g>
+ <polygon points="299,192 303,196 307,200 303,204 299,208 295,204 291,200 295,196"/>
+</g></a>
+<a class="visible-intersection-polygon" id="24-16_i"><g>
+ <polygon points="400,192 404,196 408,200 404,204 400,208 396,204 392,200 396,196"/>
+</g></a>
+<a class="visible-intersection-polygon" id="24-20_i"><g>
+ <polygon points="499,192 503,196 507,200 503,204 499,208 495,204 491,200 495,196"/>
+</g></a>
+<a class="visible-intersection-polygon" id="24-24_i"><g>
+ <polygon points="600,192 604,196 608,200 604,204 600,208 596,204 592,200 596,196"/>
+</g></a>
+<a class="visible-intersection-polygon" id="24-28_i"><g>
+ <polygon points="700,192 704,196 708,200 704,204 700,208 696,204 692,200 696,196"/>
+</g></a>
+<a class="visible-intersection-polygon" id="20-4_i"><g>
+ <polygon points="100,291 104,295 108,299 104,303 100,307 96,303 92,299 96,295"/>
+</g></a>
+<a class="visible-intersection-polygon" id="20-8_i"><g>
+ <polygon points="200,291 204,295 208,299 204,303 200,307 196,303 192,299 196,295"/>
+</g></a>
+<a class="visible-intersection-polygon" id="20-12_i"><g>
+ <polygon points="299,291 303,295 307,299 303,303 299,307 295,303 291,299 295,295"/>
+</g></a>
+<a class="visible-intersection-polygon" id="20-16_i"><g>
+ <polygon points="400,291 404,295 408,299 404,303 400,307 396,303 392,299 396,295"/>
+</g></a>
+<a class="visible-intersection-polygon" id="20-20_i"><g>
+ <polygon points="499,291 503,295 507,299 503,303 499,307 495,303 491,299 495,295"/>
+</g></a>
+<a class="visible-intersection-polygon" id="20-24_i"><g>
+ <polygon points="600,291 604,295 608,299 604,303 600,307 596,303 592,299 596,295"/>
+</g></a>
+<a class="visible-intersection-polygon" id="20-28_i"><g>
+ <polygon points="700,291 704,295 708,299 704,303 700,307 696,303 692,299 696,295"/>
+</g></a>
+<a class="visible-intersection-polygon" id="16-4_i"><g>
+ <polygon points="100,392 104,396 108,400 104,404 100,408 96,404 92,400 96,396"/>
+</g></a>
+<a class="visible-intersection-polygon" id="16-8_i"><g>
+ <polygon points="200,392 204,396 208,400 204,404 200,408 196,404 192,400 196,396"/>
+</g></a>
+<a class="visible-intersection-polygon" id="16-12_i"><g>
+ <polygon points="299,392 303,396 307,400 303,404 299,408 295,404 291,400 295,396"/>
+</g></a>
+<a class="visible-intersection-polygon" id="16-20_i"><g>
+ <polygon points="499,392 503,396 507,400 503,404 499,408 495,404 491,400 495,396"/>
+</g></a>
+<a class="visible-intersection-polygon" id="16-24_i"><g>
+ <polygon points="600,392 604,396 608,400 604,404 600,408 596,404 592,400 596,396"/>
+</g></a>
+<a class="visible-intersection-polygon" id="16-28_i"><g>
+ <polygon points="700,392 704,396 708,400 704,404 700,408 696,404 692,400 696,396"/>
+</g></a>
+<a class="visible-intersection-polygon" id="12-4_i"><g>
+ <polygon points="100,491 104,495 108,499 104,503 100,507 96,503 92,499 96,495"/>
+</g></a>
+<a class="visible-intersection-polygon" id="12-8_i"><g>
+ <polygon points="200,491 204,495 208,499 204,503 200,507 196,503 192,499 196,495"/>
+</g></a>
+<a class="visible-intersection-polygon" id="12-12_i"><g>
+ <polygon points="299,491 303,495 307,499 303,503 299,507 295,503 291,499 295,495"/>
+</g></a>
+<a class="visible-intersection-polygon" id="12-16_i"><g>
+ <polygon points="400,491 404,495 408,499 404,503 400,507 396,503 392,499 396,495"/>
+</g></a>
+<a class="visible-intersection-polygon" id="12-20_i"><g>
+ <polygon points="499,491 503,495 507,499 503,503 499,507 495,503 491,499 495,495"/>
+</g></a>
+<a class="visible-intersection-polygon" id="12-24_i"><g>
+ <polygon points="600,491 604,495 608,499 604,503 600,507 596,503 592,499 596,495"/>
+</g></a>
+<a class="visible-intersection-polygon" id="12-28_i"><g>
+ <polygon points="700,491 704,495 708,499 704,503 700,507 696,503 692,499 696,495"/>
+</g></a>
+<a class="visible-intersection-polygon" id="8-4_i"><g>
+ <polygon points="100,592 104,596 108,600 104,604 100,608 96,604 92,600 96,596"/>
+</g></a>
+<a class="visible-intersection-polygon" id="8-8_i"><g>
+ <polygon points="200,592 204,596 208,600 204,604 200,608 196,604 192,600 196,596"/>
+</g></a>
+<a class="visible-intersection-polygon" id="8-12_i"><g>
+ <polygon points="299,592 303,596 307,600 303,604 299,608 295,604 291,600 295,596"/>
+</g></a>
+<a class="visible-intersection-polygon" id="8-16_i"><g>
+ <polygon points="400,592 404,596 408,600 404,604 400,608 396,604 392,600 396,596"/>
+</g></a>
+<a class="visible-intersection-polygon" id="8-20_i"><g>
+ <polygon points="499,592 503,596 507,600 503,604 499,608 495,604 491,600 495,596"/>
+</g></a>
+<a class="visible-intersection-polygon" id="8-24_i"><g>
+ <polygon points="600,592 604,596 608,600 604,604 600,608 596,604 592,600 596,596"/>
+</g></a>
+<a class="visible-intersection-polygon" id="8-28_i"><g>
+ <polygon points="700,592 704,596 708,600 704,604 700,608 696,604 692,600 696,596"/>
+</g></a>
+<a class="visible-intersection-polygon" id="4-4_i"><g>
+ <polygon points="100,692 104,696 108,700 104,704 100,708 96,704 92,700 96,696"/>
+</g></a>
+<a class="visible-intersection-polygon" id="4-8_i"><g>
+ <polygon points="200,692 204,696 208,700 204,704 200,708 196,704 192,700 196,696"/>
+</g></a>
+<a class="visible-intersection-polygon" id="4-12_i"><g>
+ <polygon points="299,692 303,696 307,700 303,704 299,708 295,704 291,700 295,696"/>
+</g></a>
+<a class="visible-intersection-polygon" id="4-16_i"><g>
+ <polygon points="400,692 404,696 408,700 404,704 400,708 396,704 392,700 396,696"/>
+</g></a>
+<a class="visible-intersection-polygon" id="4-20_i"><g>
+ <polygon points="499,692 503,696 507,700 503,704 499,708 495,704 491,700 495,696"/>
+</g></a>
+<a class="visible-intersection-polygon" id="4-24_i"><g>
+ <polygon points="600,692 604,696 608,700 604,704 600,708 596,704 592,700 596,696"/>
+</g></a>
+<a class="visible-intersection-polygon" id="4-28_i"><g>
+ <polygon points="700,692 704,696 708,700 704,704 700,708 696,704 692,700 696,696"/>
+</g></a>
+
 <!-- gridlines -->
 
 
@@ -665,6 +1051,24 @@ stroke-miterlimit:4; stroke-dasharray:none stroke-opacity:var(--chess-icons-opac
 </g>
 <g class='gridline'>
  <line x1="700" y1="0" x2="700" y2="800"/>
+</g>
+<g class='center-gridline'>
+ <line x1="380" y1="400" x2="420" y2="400"/>
+</g>
+<g class='center-gridline'>
+ <line x1="400" y1="380" x2="400" y2="420"/>
+</g>
+<g class='center-gridline'>
+ <line x1="20" y1="400" x2="60" y2="400"/>
+</g>
+<g class='center-gridline'>
+ <line x1="740" y1="400" x2="780" y2="400"/>
+</g>
+<g class='center-gridline'>
+ <line x1="400" y1="20" x2="400" y2="60"/>
+</g>
+<g class='center-gridline'>
+ <line x1="400" y1="740" x2="400" y2="780"/>
 </g>
 
 <!-- squares -->
@@ -2947,6 +3351,7 @@ stroke-miterlimit:4; stroke-dasharray:none stroke-opacity:var(--chess-icons-opac
 <use id='bare-neutral-d5se/nw1' x='350' y='350'  class='joint-stone-icon_copied' xlink:href='#bare-neutral_proto'/>
 <use id='south-capture-d5se/nw1' x='350' y='350'  class='south-stone-icon_copied' xlink:href='#south-capture_proto'/>
 <use id='north-capture-d5se/nw1' x='350' y='350'  class='north-stone-icon_copied' xlink:href='#north-capture_proto'/>
+<use id='_dark-hole-d5se/nw1' x='350' y='350'  class='hole-stone-icon_copied' xlink:href='#_dark-hole_proto'/>
   <!-- end icons at this position -->
  </a>
  
@@ -3251,6 +3656,7 @@ stroke-miterlimit:4; stroke-dasharray:none stroke-opacity:var(--chess-icons-opac
 <use id='bare-neutral-d4ne/sw1' x='350' y='401'  class='joint-stone-icon_copied' xlink:href='#bare-neutral_proto'/>
 <use id='south-capture-d4ne/sw1' x='350' y='401'  class='south-stone-icon_copied' xlink:href='#south-capture_proto'/>
 <use id='north-capture-d4ne/sw1' x='350' y='401'  class='north-stone-icon_copied' xlink:href='#north-capture_proto'/>
+<use id='_light-hole-d4ne/sw1' x='350' y='401'  class='hole-stone-icon_copied' xlink:href='#_light-hole_proto'/>
   <!-- end icons at this position -->
  </a>
  
@@ -3270,6 +3676,7 @@ stroke-miterlimit:4; stroke-dasharray:none stroke-opacity:var(--chess-icons-opac
 <use id='bare-neutral-e4nw/se1' x='401' y='401'  class='joint-stone-icon_copied' xlink:href='#bare-neutral_proto'/>
 <use id='south-capture-e4nw/se1' x='401' y='401'  class='south-stone-icon_copied' xlink:href='#south-capture_proto'/>
 <use id='north-capture-e4nw/se1' x='401' y='401'  class='north-stone-icon_copied' xlink:href='#north-capture_proto'/>
+<use id='_dark-hole-e4nw/se1' x='401' y='401'  class='hole-stone-icon_copied' xlink:href='#_dark-hole_proto'/>
   <!-- end icons at this position -->
  </a>
  

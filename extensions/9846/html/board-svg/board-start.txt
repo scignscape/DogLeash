@@ -36,6 +36,19 @@
       </linearGradient>
 
 
+     <linearGradient id="dark-hole-gradient" gradientTransform="rotate(299)">
+       <stop offset="0%" stop-color="rgb(17, 229, 253)" />
+       <stop offset="35%" stop-color="rgb(20, 80, 22)" />
+       <stop offset="100%" stop-color="rgb(20, 80, 122)" />
+      </linearGradient>
+
+     <linearGradient id="light-hole-gradient" gradientTransform="rotate(30)">
+       <stop offset="0%" stop-color="rgb(17, 22, 53)" />
+       <stop offset="35%" stop-color="rgb(20, 80, 22)" />
+       <stop offset="100%" stop-color="rgb(20, 80, 122)" />
+      </linearGradient>
+
+
      <linearGradient id="move-indicator-gradient" gradientTransform="rotate(299)">
        <stop offset="0%" stop-color="rgb(253, 229, 227)" />
        <stop offset="35%" stop-color="yellow" />
@@ -192,6 +205,7 @@ fill: rgb(230,234,228)
 
  .gridline {stroke-width: 1; stroke: rgb(80,191,210)}
  .area-gridline {stroke-width: 3; stroke: rgb(80,191,210)}
+ .center-gridline {stroke-width: 3; stroke: rgb(191,80,110)}
 
  .visible-center-polygon { stroke-width: 1; stroke: rgb(8,191,90);fill:none; }
 
@@ -220,6 +234,14 @@ opacity:0.8;}
 opacity:0.8;}
 
 :root {
+
+ --dark-hole-fill-opacity: 1; 
+ --dark-hole-fill: url(#dark-hole-gradient); 
+ --dark-hole-opacity: 0.9;
+ 
+ --light-hole-fill-opacity: 1; 
+ --light-hole-fill: url(#light-hole-gradient); 
+ --light-hole-opacity: 0.9;
 
  --chess-icons-fill-opacity: 1; 
  --chess-icons-opacity: 0.9;

@@ -1,0 +1,7 @@
+ 
+ <g  id="%ID%" style="fill:var(--light-hole-fill);fill-opacity:var(--light-hole-fill-opacity);stroke:var(--light-hole-fill);stroke-width:1.5; stroke-linecap:round;stroke-linejoin:round">
+
+ <rect x="6" y="6" width="39" height="39"  style='opacity:var(--light-hole-opacity);'/>
+
+  </g>
+
