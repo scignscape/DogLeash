@@ -481,6 +481,8 @@ void prepareSignalHandler()
 
 #include "extensions/9846/game/message-display-window.h"
 
+#include "extensions/in2ro-qsvg/qsvg-web-view-dialog.h"
+
 
 int main(int argc, char *argv[])
 {
@@ -499,7 +501,7 @@ int main(int argc, char *argv[])
  QDir qd(HTML_FOLDER);
 
 
- QString game_html = qd.absoluteFilePath("test05.html");
+ QString game_html = qd.absoluteFilePath("test01.html");
  QUrl game_url = QUrl::fromLocalFile(game_html);
 
 //  // // //? board.debug_board("/home/nlevisrael/gits/dcr-wip/game/" "test.txt");
@@ -515,7 +517,16 @@ int main(int argc, char *argv[])
                        qd.absoluteFilePath("board1.svg"));
 
 
- return 0;
+ QApplication qapp(argc, argv);
+
+ QSVG_Web_View_Dialog dlg(game_url.toString());
+
+ dlg.show();
+
+ dlg.resize(1000, 810);
+
+ return qapp.exec();
+
 }
 
 int main2(int argc, char** argv)
