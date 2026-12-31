@@ -66,11 +66,11 @@ Game_Board::Game_Board(Game_Driver* driver)
   Game_Position* gp = &slot_positions_[r * 16 + c];
   gp->init(r, c);
 
-  qDebug() << gp->short_debug_string();
+  //qDebug() << gp->short_debug_string();
 
   //void* pv = slot_positions_.fetch_raw(r, c);
   //Game_Position* gp = new (pv) Game_Position(r + 1, c + 1);
-  game_positions_by_coords_[{r + 1, c + 1}] = gp;
+  game_positions_by_coords_[{r, c}] = gp;
   game_positions_by_label_code_[gp->label_code()] = gp;
  }
 
@@ -106,15 +106,68 @@ void Game_Board::to_svg(QString in_folder, QString out_file)
  static s1 slot_position_y_offsets[2]{1, 0};
  s1 slot_width_offset = -1;
 
- auto squares = [&main_text, slot_width, slot_width_offset, this]()
+ static QStringList icon_kinds { "south-occupied", "north-occupied",
+   "south-liberty", "north-liberty", "joint-liberty",
+   "south-precursor", "north-precursor",
+   "south-neutral", "north-neutral",
+   "joint-neutral", "bare-neutral",
+   "south-capture", "north-capture",
+  };
+
+// QString north_copier, south_copier;
+// QString icons_text;
+
+ //   QString icons_folder = in_folder + "/stone-icons";
+ //   QString text = load_file(file);
+ //   QString file = icons_folder + "/" + icon;
+
+ Game_Position* gp;
+
+ //auto icons = [&icons_text, in_folder, &north_copier, &south_copier, this]()
+ auto icon_copies = [&gp, this](QString& result)
+ {
+  for(QString icon : icon_kinds)
+  {
+   if(icon.startsWith("south"))
+   {
+    result +=
+      "\n<use id='%1-%2/%3' class='south-stone-icon_copied' "_qt.arg(icon).arg(gp->label_code()).arg(gp->ring_code());
+    result += "xlink:href='#%2_proto'/>"_qt.arg(icon);
+//    driver_->register_south_stone_icon(file, icon);
+//    text.replace("%ID%", "south-"_qt + icon + "_proto");
+//    icons_text += "\n<!-- south " + icon + " -->\n" + text +
+//      "\n <!-- end south " + icon + " -->\n";
+   }
+   else if(icon.startsWith("north"))
+   {
+    result +=
+      "\n<use id='%1-%2/%3' class='north-stone-icon_copied' "_qt.arg(icon).arg(gp->label_code()).arg(gp->ring_code());
+    result += "xlink:href='#%1_proto'/>"_qt.arg(icon);
+//    driver_->register_north_stone_icon(file, icon);
+//    text.replace("%ID%", "north-"_qt + icon + "_proto");
+//    icons_text += "\n<!-- north " + icon + " -->\n" + text +
+//      "\n <!-- end north " + icon + " -->\n";
+   }
+   else
+   {
+    result +=
+      "\n<use id='%1-%2/%3' class='joint-stone-icon_copied' "_qt.arg(icon).arg(gp->label_code()).arg(gp->ring_code());
+    result += "xlink:href='#%1_proto'/>"_qt.arg(icon);
+   }
+  }
+ };
+ //icons();
+
+
+ auto squares = [&main_text, &gp, icon_copies, slot_width, slot_width_offset, this]()
  {
   main_text += "\n\n<!-- squares -->\n\n";
   // //  draw squares
   static QString square_css_classes [2] {"dark-square", "light-square"};
 
 
-  for(u1 r = 0, _r = 31; r < 16; ++r, _r -= 2)
-   for(u1 c = 0, _c = 1; c < 16; ++c, _c += 2)
+  for(u1 r = 0; r < 16; ++r)
+   for(u1 c = 0; c < 16; ++c)
    {
     u1 r_2 = r / 2, c_2 = c / 2, rc_2 = (r_2 % 2) == (c_2 % 2);
 
@@ -122,22 +175,27 @@ void Game_Board::to_svg(QString in_folder, QString out_file)
     s1 slot_position_y_offset = slot_position_y_offsets[r % 2];
 
 
-    Game_Position* gp = game_positions_by_coords_[{_r, _c}];
+    gp = game_positions_by_coords_[{r, c}];
 
     s2 svg_x = c * slot_width + slot_position_x_offset;
     s2 svg_y = r * slot_width + slot_position_y_offset;
 
     gp->set_svg_x(svg_x); gp->set_svg_y(svg_y);
 
+    QString use_text = "<!-- icons at this position -->";
+    icon_copies(use_text);
+    use_text += "\n  <!-- end icons at this position -->";
+
 //  onclick="position_clicked(event)"
     main_text += R"_(
  <a class="%1" id="%2">
   <rect x="%3" y="%4" width="%5" height="%5"/>
+  %6
  </a>
  )_"_qt.arg(square_css_classes[rc_2]).arg(gp->label_code())
      .arg(svg_x)
-     .arg(svg_y).arg(slot_width + slot_width_offset);
-
+     .arg(svg_y).arg(slot_width + slot_width_offset)
+     .arg(use_text);
    }
  };
 
@@ -179,6 +237,27 @@ void Game_Board::to_svg(QString in_folder, QString out_file)
   }
  };
 
+ QString more_defs;
+ QString icons_folder = in_folder + "/stone-icons";
+
+ auto icon_defs = [&more_defs, icons_folder, this]()
+ {
+  for(QString icon : icon_kinds)
+  {
+   QString file = icons_folder + "/" + icon;
+   QString text = load_file(file);
+
+   more_defs += "\n<!-- icon def: " + icon + " -->";
+   text.replace("%ID%", icon + "_proto");
+   more_defs += text;
+   more_defs += "\n<!-- end icon def -->\n";
+  }
+ };
+
+ icon_defs();
+
+
+#ifdef NON_SLOT_POSITIONS
  auto polygon = [&main_text](QString element_id, QString css_class, u2 x, u2 y, QVector<QPair<s2, s2>> points)
  {
   QVector<QString> points_str(8);
@@ -412,7 +491,7 @@ void Game_Board::to_svg(QString in_folder, QString out_file)
    }
   }
  };
-
+#endif
 
 
  u2 board_left_offset = 0;
@@ -469,8 +548,20 @@ void Game_Board::to_svg(QString in_folder, QString out_file)
 
  gridlines(); squares(); slot_borders(); //centers(); intersections(); edges(); sides();
 
- static QStringList pieces { "pawn", "knight", "bishop", "rook", "jack", "ace", "queen", "king" };
+ board_start.replace("%MORE-DEFS%", more_defs);
 
+ board_end.replace("%TOKENS%", "");
+ board_end.replace("%TEXT-INDICATORS%", "");
+ board_end.replace("%MOVE-INDICATORS%", "");
+
+
+ QString svg_text = board_start + main_text + board_end;
+
+ save_file(out_file, svg_text);
+
+ return;
+
+#ifdef HIDE
  QString north_copier, south_copier;
 
  QString icons_text;
@@ -479,36 +570,31 @@ void Game_Board::to_svg(QString in_folder, QString out_file)
 
   QString icons_folder = in_folder + "/stone-icons";
 
-  for(QString piece : pieces)
+  for(QString icon : icon_kinds)
   {
-   QString south_id = "-s%1"_qt.prepend(piece);
-   QString north_id = "-n%1"_qt.prepend(piece);
+   QString file = icons_folder + "/" + icon;
+   QString text = load_file(file);
 
-   south_copier +=
-     "\n<use id='%1' class='south-stone-icon_copied' "_qt.arg(south_id);
-
-   south_copier += "xlink:href='#south-%2_proto'/>"_qt.arg(piece);
-
-   north_copier += "\n<use id='%1' class='north-stone-icon_copied' "_qt.arg(north_id);
-   north_copier += "xlink:href='#north-%2_proto'/>"_qt.arg(piece);
-
-
-   QString south_file = icons_folder + "/south-" + piece;
-   QString north_file = icons_folder + "/north-" + piece;
-
-   driver_->register_south_stone_icon(south_file, south_id);
-   driver_->register_north_stone_icon(north_file, north_id);
-
-   QString south_text = load_file(south_file);
-   QString north_text = load_file(north_file);
-
-   south_text.replace("%ID%", "south-"_qt + piece + "_proto");
-   north_text.replace("%ID%", "north-"_qt + piece + "_proto");
-
-   icons_text += "\n<!-- south " + piece + " -->\n" + south_text +
-     "\n <!-- end south " + piece + " -->\n";
-   icons_text += "\n<!-- north " + piece + " -->\n" + north_text +
-     "\n <!-- end north " + piece + " -->\n";
+   if(icon.startsWith("south"))
+   {
+    south_copier +=
+      "\n<use id='%1' class='south-stone-icon_copied' "_qt.arg(icon);
+    south_copier += "xlink:href='#south-%2_proto'/>"_qt.arg(icon);
+    driver_->register_south_stone_icon(file, icon);
+    text.replace("%ID%", "south-"_qt + icon + "_proto");
+    icons_text += "\n<!-- south " + icon + " -->\n" + text +
+      "\n <!-- end south " + icon + " -->\n";
+   }
+   else if(icon.startsWith("north"))
+   {
+    north_copier +=
+      "\n<use id='%1' class='south-stone-icon_copied' "_qt.arg(icon);
+    north_copier += "xlink:href='#south-%2_proto'/>"_qt.arg(icon);
+    driver_->register_north_stone_icon(file, icon);
+    text.replace("%ID%", "north-"_qt + icon + "_proto");
+    icons_text += "\n<!-- north " + icon + " -->\n" + text +
+      "\n <!-- end north " + icon + " -->\n";
+   }
   }
  };
  icons();
@@ -516,7 +602,9 @@ void Game_Board::to_svg(QString in_folder, QString out_file)
 
  driver_->register_new_token(1, "token-s0");
  driver_->register_new_token(2, "token-n0");
+#endif
 
+ QString north_copier, south_copier;
 
  QString tokens_text;
  auto tokens = [&tokens_text, in_folder, north_copier, south_copier, this]()
@@ -606,15 +694,15 @@ void Game_Board::to_svg(QString in_folder, QString out_file)
 
  board_end.replace("%TOKENS%", tokens_text);
 
- board_end.replace("%ICONS%", icons_text);
+ //?board_end.replace("%ICONS%", icons_text);
 
  board_end.replace("%TEXT-INDICATORS%", text_indicators_text);
 
  board_end.replace("%MOVE-INDICATORS%", move_indicators_text);
 
- QString svg_text = board_start + main_text + board_end;
+// QString svg_text = board_start + main_text + board_end;
 
- save_file(out_file, svg_text);
+// save_file(out_file, svg_text);
 
 }
 

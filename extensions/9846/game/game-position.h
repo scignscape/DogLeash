@@ -143,6 +143,7 @@ public:
  ACCESSORS(s2 ,svg_y)
 
  ACCESSORS(QString ,label_code)
+ ACCESSORS(QString ,ring_code)
 
  ACCESSORS(Position_Kind ,position_kind)
  ACCESSORS(Game_Token* ,current_occupier)
