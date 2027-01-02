@@ -60,7 +60,6 @@ public:
   N_A, SW, SE, NW, NE
  };
 
- Board_Quadrant board_quadrant_;
 
  QString get_board_quadrant_string()
  {
@@ -75,7 +74,14 @@ public:
 
  }
 
- s1 spin_;
+ enum class Temporary_Flags : u1 {
+   N_A = 0, Clear = 0,
+   Neutral = 1, Merge_Point = 2, Capture = 4, Over_Extended = 8, Target = 16,
+   South_Liberty = 32,
+   North_Liberty = 64,
+   Focal_Point_Marker = 128
+ };
+
 
 //Position_Kind_Enumerate(_enum_macro)
 
@@ -105,6 +111,10 @@ private:
  Game_Token* current_occupier_;
 
  Game_Position* adjacent_positions_[4];
+
+ Temporary_Flags temporary_flags_ = Temporary_Flags::N_A;
+ s1 spin_ = 0;
+ Board_Quadrant board_quadrant_ = Board_Quadrant::N_A;
 
  u1 position_row_;
  u1 position_column_;
@@ -137,6 +147,16 @@ public:
  void init(u1 row, u1 column);
 
  QString short_debug_string();
+
+ Game_Position& temp_flag(Temporary_Flags tf)
+ {
+  if(tf)
+    temporary_flags_ |= tf;
+  else
+    temporary_flags_ = Temporary_Flags::N_A;
+  return *this;
+ }
+
 
  ACCESSORS(u1 ,position_row)
  ACCESSORS(u1 ,position_column)

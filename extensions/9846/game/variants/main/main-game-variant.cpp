@@ -25,6 +25,12 @@ void Main_Game_Variant::run_South_turn_1()
 {
  parent_driver_->workbench_rows(workbench_, 1, 5);
 
+ for(Game_Position* gp : workbench_)
+ {
+  gp->temp_flag(Game_Position::Temporary_Flags::Clear)
+    .temp_flag(Game_Position::Temporary_Flags::South_Liberty);
+ }
+
  qDebug() << "w";
 
 }
