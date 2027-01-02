@@ -107,6 +107,14 @@ public:
 
  ACCESSORS(Message_Display_Window* ,message_display_window)
 
+ template<typename T>
+ T& get_current_variant()
+ {
+  return static_cast<T&>(*current_variant_);
+ }
+
+ void workbench_rows(QVector<Game_Position*>& workbench, u1 start, u2 end = 0);
+
  void show_token_at_position(QSVG_Web_View_Dialog& dlg, Game_Token* token, Game_Position* gp);
 
  void handle_move_indicator_clicked(QSVG_Web_View_Dialog& dlg, QString id);

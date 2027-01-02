@@ -58,10 +58,12 @@ public:
 private:
 
  QString name_;
- Game_Driver* parent_driver_;
 
 
 protected:
+
+ QVector<Game_Position*> workbench_;
+ Game_Driver* parent_driver_;
 
  enum class Direction_Codes {
   N_A, Diagonals, Double_Vertical, Double_Horizontal, Single_Orthogonal, Primary_6
@@ -97,6 +99,7 @@ protected:
    Move_Option_Vector& move_options, Move_Option_Details details,
    Game_Token** blocking_token = nullptr, s2 minimum_legal_move = 0);
 
+
 //   , u2 index,
 //   Game_Token** indirect_blocking_token = nullptr, Game_Token** blocking_token = nullptr);
 
@@ -117,6 +120,9 @@ public:
  Game_Variant(QString name, Game_Driver* parent_driver);
 
  ACCESSORS(QString ,name)
+
+ virtual u1 column_count() { return 16; }
+ virtual u1 row_count() { return 16; }
 
  struct Double_Step_Path_Details {
   Game_Position* first_position;

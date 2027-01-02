@@ -167,11 +167,11 @@ public:
 // void handle_add_url_patterns_row();
 // void check_url_patterns(QString url);
 
- void mouseReleaseEvent(QMouseEvent* mouseEvent) Q_DECL_OVERRIDE;
- void mousePressEvent(QMouseEvent* mouseEvent) Q_DECL_OVERRIDE;
+ void mouseReleaseEvent(QMouseEvent* mouseEvent) override;
+ void mousePressEvent(QMouseEvent* mouseEvent) override;
 
- void resizeEvent(QResizeEvent* resize_event) Q_DECL_OVERRIDE;
- void moveEvent(QMoveEvent* move_event) Q_DECL_OVERRIDE;
+ void resizeEvent(QResizeEvent* resize_event) override;
+ void moveEvent(QMoveEvent* move_event) override;
 
 
  void reset_tab_selection();

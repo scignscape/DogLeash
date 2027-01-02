@@ -5,7 +5,7 @@
 //           http://www.boost.org/LICENSE_1_0.txt)
 
 
-#include "au-game-variant.h"
+#include "main-game-variant.h"
 
 #include "9846/game/game-position.h""
 
@@ -14,14 +14,25 @@
 #include <QDebug>
 
 
-AU_Game_Variant::AU_Game_Variant(QString name, Game_Driver* parent_driver)
+Main_Game_Variant::Main_Game_Variant(QString name, Game_Driver* parent_driver)
   :  Game_Variant(name, parent_driver)
 {
 
 }
 
 
-void AU_Game_Variant::check_move_options(Game_Token* token,
+void Main_Game_Variant::run_South_turn_1()
+{
+ parent_driver_->workbench_rows(workbench_, 1, 5);
+
+ qDebug() << "w";
+
+}
+
+
+
+
+void Main_Game_Variant::check_move_options(Game_Token* token,
   Game_Position* start_position, Move_Option_Vector& move_options)
 {
  Game_Token::Token_Kind kind = get_underlying_token_kind(token);

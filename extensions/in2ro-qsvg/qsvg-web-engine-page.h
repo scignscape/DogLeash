@@ -35,7 +35,7 @@ class NavigationRequestInterceptor : public QWebEnginePage
 public:
  NavigationRequestInterceptor(QWebEnginePage* parent);
  bool acceptNavigationRequest(const QUrl &url, NavigationType type,
-                              bool isMainFrame) Q_DECL_OVERRIDE;
+                              bool isMainFrame) override;
 };
 
 class JsInterface;

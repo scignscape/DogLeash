@@ -22,7 +22,7 @@
 #include <QMessageBox>
 
 #include "variants/game-variant.h"
-#include "variants/au/au-game-variant.h"
+#include "variants/main/main-game-variant.h"
 
 #include "global-macros.h"
 
@@ -35,7 +35,7 @@ Game_Driver::Game_Driver()
      move_indicators_count_(0),
      current_indicator_status_(Indicator_Status::N_A)
 {
- current_variant_ = new AU_Game_Variant("A/U", this);
+ current_variant_ = new Main_Game_Variant("Main", this);
 
  south_player_ = new Game_Player(1, 30);
  north_player_ = new Game_Player(2, 30);
@@ -43,6 +43,22 @@ Game_Driver::Game_Driver()
  players_by_player_order_[1] = south_player_;
  players_by_player_order_[2] = north_player_;
 }
+
+void Game_Driver::workbench_rows(QVector<Game_Position*>& workbench, u1 start, u2 end)
+{
+ Q_UNUSED((end || (end = start)));
+
+ u1 cc = current_variant_->column_count();
+
+ workbench.reserve(workbench.size() + (end - start + 1) * (cc - 2));
+
+ for(u1 row = start; row < end; ++row)
+   for(u1 col = 1; col < cc - 1; ++col)
+ {
+  workbench.append(board_.get_game_position_by_coords(row - 1, col));
+ }
+}
+
 
 void Game_Driver::display_message(QString msg, QSVG_Web_View_Dialog* dlg)
 {

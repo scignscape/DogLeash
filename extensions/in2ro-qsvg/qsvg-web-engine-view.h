@@ -34,7 +34,7 @@
 //public:
 // NavigationRequestInterceptor(QWebEnginePage* parent);
 // bool acceptNavigationRequest(const QUrl &url, NavigationType type,
-//                              bool isMainFrame) Q_DECL_OVERRIDE;
+//                              bool isMainFrame) override;
 //};
 
 #include "kans.h"
@@ -101,8 +101,8 @@ public:
  void generate_context_menu(const QPoint& gpos, const QPoint& pos, n8 origin,
    Context_Menu_Info* cmi, QMouseEvent* mev = nullptr);
 
- void mousePressEvent(QMouseEvent* mouseEvent) Q_DECL_OVERRIDE;
- void mouseReleaseEvent(QMouseEvent* mouseEvent) Q_DECL_OVERRIDE;
+ void mousePressEvent(QMouseEvent* mouseEvent) override;
+ void mouseReleaseEvent(QMouseEvent* mouseEvent) override;
 
  void grab_snapshot(QWidget* full_size = nullptr);
 

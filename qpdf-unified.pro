@@ -139,7 +139,7 @@ HEADERS += \
   extensions/9846/game/game-token.h \
   extensions/9846/game/message-display-window.h \
   extensions/9846/game/token-group.h \
-  extensions/9846/game/variants/au/au-game-variant.h \
+  extensions/9846/game/variants/main/main-game-variant.h \
   extensions/9846/game/variants/game-variant.h \
 
 
@@ -151,7 +151,7 @@ SOURCES += \
   extensions/9846/game/message-display-window.cpp \
   extensions/9846/game/game-token.cpp \
   extensions/9846/game/token-group.cpp \
-  extensions/9846/game/variants/au/au-game-variant.cpp \
+  extensions/9846/game/variants/main/main-game-variant.cpp \
   extensions/9846/game/variants/game-variant.cpp \
 
 #HEADERS += \

@@ -16,9 +16,12 @@
 
 <script src='qwebchannel.js'></script>
 
+
+<!--
 <script src='file:///home/nlevisrael/gits/tsk/html/test.js'></script>
 <script src='file:///home/nlevisrael/gits/tsk/html/test1.js'></script>
 
+-->
 
 
 
@@ -69,10 +72,10 @@ function reactivate_left()
 
   function run_qh_notify(key, msg)
   {
-   alert("3");
+//   alert("3");
    var cpp = window.webChannel.objects.JsInterface;
-   alert("cpp = ");
-   alert(cpp);
+//   alert("cpp = ");
+//   alert(cpp);
    cpp.page_callback(key, msg);
 
   }

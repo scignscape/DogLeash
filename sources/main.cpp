@@ -483,6 +483,7 @@ void prepareSignalHandler()
 
 #include "extensions/in2ro-qsvg/qsvg-web-view-dialog.h"
 
+#include "extensions/9846/game/variants/main/main-game-variant.h"
 
 int main(int argc, char *argv[])
 {
@@ -524,6 +525,9 @@ int main(int argc, char *argv[])
  dlg.show();
 
  dlg.resize(1000, 810);
+
+ Main_Game_Variant& mgv = driver.get_current_variant<Main_Game_Variant>();
+ mgv.run_South_turn_1();
 
  return qapp.exec();
 
